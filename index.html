@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="G2実習" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAKaklEQVR4Xu3deVAUVwIG8B4FnGEQ1AFRwCDH4HqEyy2TVSEGS0HFM6viimip0ajRSFh0PbPGY1kP1LiypqxEjXiG9dgkrogao6gYEREWBLkkwoIgIOfAcG2lUkUZdd70m+nu6Sbf7++Z7tevP74+ZnqQqSaNZwBepwumBXRBOADhAHpoDkBzAD00B6A5gB6aA9AcQA/NAWgOoIfmADQH0ENzAJoD6KE5AM0B9NAcgOYAemgOQHMAPTQHoDmAHpoDdDITeG5kS0MFXmMn0x4TK9gWyYR54g2Z4JwAKeE9HIgFr3iNCL/nHEgG33idYR7Dweu4oQN/88xXOPgbMbyKp9nmJRw8jRUI+Jhz7sPBxyiBDc5nnvtwQKfBcTg4Dy9Q4Xb+OQ4HdCYIB+jEZTi47TQwDId7gctwQCeDcIAghxXoZNAcgOYAemgOQHMAPTQHoDmAHpoD0BxAD80BaA6gh+YANAfQQ3MAmgPooTkAzQH00ByA5gB6XP6yT3ngLPoBAPdsOfr1HxxWAIcVoIfmADQH0ENzAJoD6KE5AM0B9NAcgOYAemgOQHMAPTQHoDmAHpoD0BxAD80BaA6gh+YANAfQQ3MAmgPooTkAzQH00ByA5gB6XD4OaSpt7e3p+Xkpj7LT8vMLn5YWl5dX1tRotE3a5uZuFhZKuUKpkNsolS59+rr0dXB1cHjTxXWwi2sXmcyAATe3tjx68iSjoOBR0ZOi8vKi8rKSyop6TaOmqalR29TNwsLa0tLaUulkZ+fp5u7p5ubn6dXTqrsBKxIDLv+X/bPz3wm8SUmZGccuX7qUfLeiuppq1TZK5duDhvh5ek0Z6denVy/ye+sbNUmZmYnpaYnpaRkF+dqWFvbrsjA3HzfsrbmB4/y9vNm/y0i2kycYuYRfSDUcF5JuRx2PzSx8bOQsdJHJ/L28Q8cEThnpp2tRH+6NPnn1ipErmjh8xLaFi/uqVEYuhw2uwiG9w0phaenyfXtu/TedzTTp1dbefi31fvaTnwjh4MQ3t24mpqXFfbrFy82dkwUKQGJXK+dvJvp9tIyrZAisqq522oa1D/JyBV6vwaQUjn1n4hbuiGpobDR4a02uur7+g+gdVGctJiSZcBz49/lNRw61t7ebcLI4kVNUFHPuDCeL4ps0zjku37u74cuDbObijd72o3x8/D291U5OKmubXtbWTVptZW1tZU11QUnJnYeZdx5mPix83NrWxmZpuijlitG+Q/29vHzVA96wt7dSKOo0mselJVfvp3x54dvSykrywr+Kv7jyjzOMGYAwJBCOsqqqJdG79HaGm4NjZMisaf6jXrqBYWFm1t3S0tne3kftMc3/HYZhKmtrv711MzYhPiXnEe0sD3R2Xjhh4oxRAYpu3V58bw8rK293tbe7evHESeH79525/gNhyT+VPU3Ly/N0c6Ndu8AkEI5PDn9RVVdLnpeQgNHRy1ZYmLHanF7du4cFBoUFBqXm5uw8deLij3fYTPqbrm4bw+a96+NLfrFSrjjwcWRtQ0NC8l3CK1NyshEOY2UUFHx97XvyUsKnz1wXGmbAmrzd1bHrNqbkPNp/9l+EtzuobPetCJ8ZMJrlTdUuMlnUoiVX7iW36T5DKquqMmDAAmP1p2ZC+8/rOXcL8PFdO3uOMSP0VXt8sWoNYQlr6ZPnbG/v7a4mHLbKKW/pmoSor1bqNJpziTcI82KlUMSER8gM+pSEb64OjoRVvHTKIk6iDkf83Tva5mbCxIWOGWtr00OcM9vcQhq5k52dOIf9IlGH41rqfcIMymSy94MnE15gWvklJYQB+Ko9TDs8NkQdjuTsLMI2eDj1c7a3Z7ORwsstLkrPz9O1XgeVra/HAOFHRUu84WhubckrLiZsz7DfDaTdWsHsiTtNWNf88RNYXviYlnjDUVxeTrgUZBjGW6027dzp8l3SbcJH/H1VqkXBk8Q58peI91JW701ovaeiu06f/Nuxo+x3w8E/r57q58/+9a+VnJ314d5oXQuRyWQxKyMs5XIj1yIM8TaHpqmJPAU9rKyEmSP27mZlTf/rhtqGBl1v2TRvvp+nF/sFmpZ4m0NLvBRkmJ9vcph27l7yza2bS3bvbNRqdY1q8cTJS6dME9WYycQbDnMzc/LQ6zUa8Uz0vjNxn351mPDp4ILxwVsXLhLPgNkQbzgsf/2x56ue19Wx2UK+tbS2Rv5z/9GEeMKKPpg0ecsCiSWDYUQcDvuePcn7taK2hu8dr1dNQ/28qG3XH6QSXrl+zlxJfHvjVeI9IXW0602+GfAg18Rfxix8+jQoMoKQDPOuZv/46GOJJkPUzWFhZubq4JhbXKTrj5J8/5RhmIgZIREzQl58+5WUezM3bdTbB2wkZ2eFbt38rPq5rhfbKJWHVq8V8nEVzom3ORiG+f0A0j3mh4WPSyoqOJ8RNs4l3pi8fg0hGc59+lzcHi3pZDCMuMPxjpcPYVe1trUdvniBzb7k1p640+/v/HuT7kvWtwYOurRjt9rJidv1Ck/UzRE4bBj5m39H4i8S7jhxrrm1ZcVne7YcPUK4ZH3Pf9TZzdtU1tacr114og6HtaUyePgIwqQ8q34eeSBGmFl7Xlc3/ZMNx68kEFa3KuRPn0dEWpjruUMjFaIOB8Mwy/TdUoz74ftD/+H9Ae7C0tJxqyMS09N07VcLc/PPIyJXzZotlR3PhtjD4eXmPnWkng/DIg/EbD95nM3WGubHrIdjI8NzinReN6msrc9u3vae/yjDli9a4r1D2mHT/AVX79+rrq8nTOL2E8euP0hdP2fu24MGE15mmKjjsRU1pBtuFTU1E/4SSbXwfr173z94iOotwpNAOBxUtnuXr5wXtZU8O0mZGcFrVnm7qwN8fP08vRxt7VQ2Nkq5vLq+/nldbUlFRXJ2FvlZI3iJBMLBMEzwH4avmT2HzZczUnNzUnNzor8+hT1tPLGfc3SImBESPn2m8RsM7EkmHAzDrAsNi1663LyrNNquE5BSOBiGCQsMSti1e5Bzf86nfnB/l05wT5Nb0vsrHOLienX3Z7EJ8TtPndD7PVO9LOXyqSP9wwKDhkrhWQGBSS8cP3+U3LXrvKDxs8eMvZCUdOLK5RvpDwifdLyW2skpwGfouz4+I4Z4SuLJRJOQ6q8JvqihsfF2ZkZqbk7m44InZWX/q3hWp9E0arUyRmalUFhZKqwUCpW1jZuDo0e/fmqnfoOc++v9eUlJ++3+muCrLOXy0b5DR/sOlfQeFSGJnZCCkBAO0AnhAIQD6KE5AM0B9NAcgOYAemgOQHMAPTQHoDmAHpoD0BxAD80BaA6gx2VzcPUFJDAGh3uBy3BAJ4NwgFDnHBx2GhiA2/lHc4BQzcEwHIcX2OO2Nvj6wTjORwl68THnfB1W+Bgr6MLTbPMVDhxfBMNTMvg6rHTgb9zwC15nmMtnZQmenef9B/9+a3iNxS8ECkcHpMRIAmSig9DhAAnh8YQUpA7hAJ0QDkA4gB6aA9AcQA/NAWgOoIfmADQH0ENzAJoD6KE5AM0B9NAcgOYAemgOQHMAPTQHoDmAHpoD0BxAD80BOv0fzQ3Yz1XxstgAAAAASUVORK5CYII=" />
+<link rel="icon" href="data:image/png;base64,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" />
+<title>G2班 臨床実習スケジュール</title>
+<style>
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ffffff; font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif; color: #1f2937; color-scheme: light; }
+  input, select, button, textarea { font-family: inherit; }
+  body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+</style>
+</head>
+<body>
+<div id="root"><div style="padding:40px;text-align:center;color:#6b7280;">読み込み中…</div></div>
+<script>
+/* ===== G2班 臨床実習スケジュール（素JS版・外部部品ゼロ） ===== */
+"use strict";
+
+// ── 定数 ──
+var STORAGE_KEY = "g2PracticeData_v1";
+var BACKUP_KEY = STORAGE_KEY + "_bak";
+var OLD_KEY = "g2-cc1-events-v1";   // 旧版（カレンダー試作版）の保存先
+var DAYS = ["月","火","水","木","金","土","日"];
+var WD = ["日","月","火","水","木","金","土"];
+var TAB_ORDER = ["week","month","list"];
+var DATA = {"names": {"M": "消化器内科／肝膵内科", "O": "消化器外科", "Q": "呼吸器内科", "S": "呼吸器外科", "U": "脳神経内科", "W": "脳神経外科／内分泌・糖尿病内科", "Y": "循環器内科", "AA": "心臓血管外科", "AC": "麻酔科／薬剤部", "AE": "血液内科／病理／検査", "AG": "整形外科／リハビリ", "AI": "乳腺外科", "AK": "耳鼻咽喉科／口腔外科", "AM": "放射線科（附属病院）", "AO": "泌尿器科／小児泌尿器科", "AQ": "皮膚科／形成外科", "AS": "膠原病内科／医療安全", "AU": "腎臓内科／先端医療開発", "AW": "産科婦人科／眼科", "AY": "小児科／小児外科／感染症学"}, "weeks": [{"mon": "2026-12-21", "days": [{"d": "2026-12-21", "hol": false, "sdd": false}, {"d": "2026-12-22", "hol": false, "sdd": false}, {"d": "2026-12-23", "hol": false, "sdd": false}, {"d": "2026-12-24", "hol": false, "sdd": false}, {"d": "2026-12-25", "hol": false, "sdd": false}, {"d": "2026-12-26", "hol": false, "sdd": false}, {"d": "2026-12-27", "hol": false, "sdd": false}], "n": 5, "dept": "AM", "cell": null}, {"mon": "2026-12-28", "days": [{"d": "2026-12-28", "hol": true, "sdd": false}, {"d": "2026-12-29", "hol": true, "sdd": false}, {"d": "2026-12-30", "hol": true, "sdd": false}, {"d": "2026-12-31", "hol": true, "sdd": false}, {"d": "2027-01-01", "hol": true, "sdd": false}, {"d": "2027-01-02", "hol": false, "sdd": false}, {"d": "2027-01-03", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": null}, {"mon": "2027-01-04", "days": [{"d": "2027-01-04", "hol": false, "sdd": false}, {"d": "2027-01-05", "hol": false, "sdd": false}, {"d": "2027-01-06", "hol": false, "sdd": false}, {"d": "2027-01-07", "hol": false, "sdd": false}, {"d": "2027-01-08", "hol": false, "sdd": false}, {"d": "2027-01-09", "hol": false, "sdd": false}, {"d": "2027-01-10", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": null}, {"mon": "2027-01-11", "days": [{"d": "2027-01-11", "hol": true, "sdd": false}, {"d": "2027-01-12", "hol": false, "sdd": false}, {"d": "2027-01-13", "hol": false, "sdd": false}, {"d": "2027-01-14", "hol": false, "sdd": false}, {"d": "2027-01-15", "hol": false, "sdd": false}, {"d": "2027-01-16", "hol": false, "sdd": false}, {"d": "2027-01-17", "hol": false, "sdd": false}], "n": 4, "dept": "AM", "cell": null}, {"mon": "2027-01-18", "days": [{"d": "2027-01-18", "hol": false, "sdd": false}, {"d": "2027-01-19", "hol": false, "sdd": false}, {"d": "2027-01-20", "hol": false, "sdd": false}, {"d": "2027-01-21", "hol": false, "sdd": false}, {"d": "2027-01-22", "hol": false, "sdd": false}, {"d": "2027-01-23", "hol": false, "sdd": false}, {"d": "2027-01-24", "hol": false, "sdd": false}], "n": 5, "dept": "AK", "cell": null}, {"mon": "2027-01-25", "days": [{"d": "2027-01-25", "hol": false, "sdd": false}, {"d": "2027-01-26", "hol": false, "sdd": false}, {"d": "2027-01-27", "hol": false, "sdd": false}, {"d": "2027-01-28", "hol": false, "sdd": false}, {"d": "2027-01-29", "hol": false, "sdd": true}, {"d": "2027-01-30", "hol": false, "sdd": false}, {"d": "2027-01-31", "hol": false, "sdd": false}], "n": 5, "dept": "AK", "cell": null}, {"mon": "2027-02-01", "days": [{"d": "2027-02-01", "hol": false, "sdd": false}, {"d": "2027-02-02", "hol": false, "sdd": false}, {"d": "2027-02-03", "hol": false, "sdd": false}, {"d": "2027-02-04", "hol": false, "sdd": false}, {"d": "2027-02-05", "hol": false, "sdd": false}, {"d": "2027-02-06", "hol": false, "sdd": false}, {"d": "2027-02-07", "hol": false, "sdd": false}], "n": 5, "dept": "AQ", "cell": null}, {"mon": "2027-02-08", "days": [{"d": "2027-02-08", "hol": false, "sdd": false}, {"d": "2027-02-09", "hol": false, "sdd": false}, {"d": "2027-02-10", "hol": false, "sdd": false}, {"d": "2027-02-11", "hol": true, "sdd": false}, {"d": "2027-02-12", "hol": false, "sdd": false}, {"d": "2027-02-13", "hol": false, "sdd": false}, {"d": "2027-02-14", "hol": false, "sdd": false}], "n": 4, "dept": "AQ", "cell": null}, {"mon": "2027-02-15", "days": [{"d": "2027-02-15", "hol": false, "sdd": false}, {"d": "2027-02-16", "hol": false, "sdd": false}, {"d": "2027-02-17", "hol": false, "sdd": false}, {"d": "2027-02-18", "hol": false, "sdd": false}, {"d": "2027-02-19", "hol": false, "sdd": false}, {"d": "2027-02-20", "hol": false, "sdd": false}, {"d": "2027-02-21", "hol": false, "sdd": false}], "n": 5, "dept": "AO", "cell": null}, {"mon": "2027-02-22", "days": [{"d": "2027-02-22", "hol": false, "sdd": false}, {"d": "2027-02-23", "hol": true, "sdd": false}, {"d": "2027-02-24", "hol": false, "sdd": false}, {"d": "2027-02-25", "hol": false, "sdd": false}, {"d": "2027-02-26", "hol": false, "sdd": true}, {"d": "2027-02-27", "hol": false, "sdd": false}, {"d": "2027-02-28", "hol": false, "sdd": false}], "n": 4, "dept": "AO", "cell": null}, {"mon": "2027-03-01", "days": [{"d": "2027-03-01", "hol": false, "sdd": false}, {"d": "2027-03-02", "hol": false, "sdd": false}, {"d": "2027-03-03", "hol": false, "sdd": false}, {"d": "2027-03-04", "hol": false, "sdd": false}, {"d": "2027-03-05", "hol": false, "sdd": false}, {"d": "2027-03-06", "hol": false, "sdd": false}, {"d": "2027-03-07", "hol": false, "sdd": false}], "n": 5, "dept": "AU", "cell": null}, {"mon": "2027-03-08", "days": [{"d": "2027-03-08", "hol": false, "sdd": false}, {"d": "2027-03-09", "hol": false, "sdd": false}, {"d": "2027-03-10", "hol": false, "sdd": false}, {"d": "2027-03-11", "hol": false, "sdd": false}, {"d": "2027-03-12", "hol": false, "sdd": false}, {"d": "2027-03-13", "hol": false, "sdd": false}, {"d": "2027-03-14", "hol": false, "sdd": false}], "n": 5, "dept": "AU", "cell": null}, {"mon": "2027-03-15", "days": [{"d": "2027-03-15", "hol": false, "sdd": false}, {"d": "2027-03-16", "hol": false, "sdd": false}, {"d": "2027-03-17", "hol": false, "sdd": false}, {"d": "2027-03-18", "hol": false, "sdd": false}, {"d": "2027-03-19", "hol": false, "sdd": false}, {"d": "2027-03-20", "hol": false, "sdd": false}, {"d": "2027-03-21", "hol": false, "sdd": false}], "n": 5, "dept": "AS", "cell": null}, {"mon": "2027-03-22", "days": [{"d": "2027-03-22", "hol": true, "sdd": false}, {"d": "2027-03-23", "hol": false, "sdd": false}, {"d": "2027-03-24", "hol": false, "sdd": false}, {"d": "2027-03-25", "hol": false, "sdd": false}, {"d": "2027-03-26", "hol": false, "sdd": true}, {"d": "2027-03-27", "hol": false, "sdd": false}, {"d": "2027-03-28", "hol": false, "sdd": false}], "n": 4, "dept": "AS", "cell": null}, {"mon": "2027-03-29", "days": [{"d": "2027-03-29", "hol": true, "sdd": false}, {"d": "2027-03-30", "hol": true, "sdd": false}, {"d": "2027-03-31", "hol": true, "sdd": false}, {"d": "2027-04-01", "hol": true, "sdd": false}, {"d": "2027-04-02", "hol": true, "sdd": false}, {"d": "2027-04-03", "hol": false, "sdd": false}, {"d": "2027-04-04", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": "春季休業"}, {"mon": "2027-04-05", "days": [{"d": "2027-04-05", "hol": false, "sdd": false}, {"d": "2027-04-06", "hol": false, "sdd": false}, {"d": "2027-04-07", "hol": false, "sdd": false}, {"d": "2027-04-08", "hol": false, "sdd": false}, {"d": "2027-04-09", "hol": false, "sdd": false}, {"d": "2027-04-10", "hol": false, "sdd": false}, {"d": "2027-04-11", "hol": false, "sdd": false}], "n": 5, "dept": "AY", "cell": null}, {"mon": "2027-04-12", "days": [{"d": "2027-04-12", "hol": false, "sdd": false}, {"d": "2027-04-13", "hol": false, "sdd": false}, {"d": "2027-04-14", "hol": false, "sdd": false}, {"d": "2027-04-15", "hol": false, "sdd": false}, {"d": "2027-04-16", "hol": false, "sdd": false}, {"d": "2027-04-17", "hol": false, "sdd": false}, {"d": "2027-04-18", "hol": false, "sdd": false}], "n": 5, "dept": "AY", "cell": null}, {"mon": "2027-04-19", "days": [{"d": "2027-04-19", "hol": false, "sdd": false}, {"d": "2027-04-20", "hol": false, "sdd": false}, {"d": "2027-04-21", "hol": false, "sdd": false}, {"d": "2027-04-22", "hol": false, "sdd": false}, {"d": "2027-04-23", "hol": false, "sdd": false}, {"d": "2027-04-24", "hol": false, "sdd": false}, {"d": "2027-04-25", "hol": false, "sdd": false}], "n": 5, "dept": "AW", "cell": null}, {"mon": "2027-04-26", "days": [{"d": "2027-04-26", "hol": false, "sdd": false}, {"d": "2027-04-27", "hol": false, "sdd": false}, {"d": "2027-04-28", "hol": false, "sdd": false}, {"d": "2027-04-29", "hol": true, "sdd": false}, {"d": "2027-04-30", "hol": false, "sdd": true}, {"d": "2027-05-01", "hol": false, "sdd": false}, {"d": "2027-05-02", "hol": false, "sdd": false}], "n": 4, "dept": "AW", "cell": null}, {"mon": "2027-05-03", "days": [{"d": "2027-05-03", "hol": true, "sdd": false}, {"d": "2027-05-04", "hol": true, "sdd": false}, {"d": "2027-05-05", "hol": true, "sdd": false}, {"d": "2027-05-06", "hol": true, "sdd": false}, {"d": "2027-05-07", "hol": true, "sdd": false}, {"d": "2027-05-08", "hol": false, "sdd": false}, {"d": "2027-05-09", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": "GW"}, {"mon": "2027-05-10", "days": [{"d": "2027-05-10", "hol": false, "sdd": false}, {"d": "2027-05-11", "hol": false, "sdd": false}, {"d": "2027-05-12", "hol": false, "sdd": false}, {"d": "2027-05-13", "hol": false, "sdd": false}, {"d": "2027-05-14", "hol": false, "sdd": false}, {"d": "2027-05-15", "hol": false, "sdd": false}, {"d": "2027-05-16", "hol": false, "sdd": false}], "n": 5, "dept": "O", "cell": null}, {"mon": "2027-05-17", "days": [{"d": "2027-05-17", "hol": false, "sdd": false}, {"d": "2027-05-18", "hol": false, "sdd": false}, {"d": "2027-05-19", "hol": false, "sdd": false}, {"d": "2027-05-20", "hol": false, "sdd": false}, {"d": "2027-05-21", "hol": false, "sdd": false}, {"d": "2027-05-22", "hol": false, "sdd": false}, {"d": "2027-05-23", "hol": false, "sdd": false}], "n": 5, "dept": "O", "cell": null}, {"mon": "2027-05-24", "days": [{"d": "2027-05-24", "hol": false, "sdd": false}, {"d": "2027-05-25", "hol": false, "sdd": false}, {"d": "2027-05-26", "hol": false, "sdd": false}, {"d": "2027-05-27", "hol": false, "sdd": false}, {"d": "2027-05-28", "hol": false, "sdd": false}, {"d": "2027-05-29", "hol": false, "sdd": false}, {"d": "2027-05-30", "hol": false, "sdd": false}], "n": 5, "dept": "M", "cell": null}, {"mon": "2027-05-31", "days": [{"d": "2027-05-31", "hol": false, "sdd": false}, {"d": "2027-06-01", "hol": false, "sdd": false}, {"d": "2027-06-02", "hol": false, "sdd": false}, {"d": "2027-06-03", "hol": false, "sdd": false}, {"d": "2027-06-04", "hol": false, "sdd": true}, {"d": "2027-06-05", "hol": false, "sdd": false}, {"d": "2027-06-06", "hol": false, "sdd": false}], "n": 5, "dept": "M", "cell": null}, {"mon": "2027-06-07", "days": [{"d": "2027-06-07", "hol": false, "sdd": false}, {"d": "2027-06-08", "hol": false, "sdd": false}, {"d": "2027-06-09", "hol": false, "sdd": false}, {"d": "2027-06-10", "hol": false, "sdd": false}, {"d": "2027-06-11", "hol": false, "sdd": false}, {"d": "2027-06-12", "hol": false, "sdd": false}, {"d": "2027-06-13", "hol": false, "sdd": false}], "n": 5, "dept": "S", "cell": null}, {"mon": "2027-06-14", "days": [{"d": "2027-06-14", "hol": false, "sdd": false}, {"d": "2027-06-15", "hol": false, "sdd": false}, {"d": "2027-06-16", "hol": false, "sdd": false}, {"d": "2027-06-17", "hol": false, "sdd": false}, {"d": "2027-06-18", "hol": false, "sdd": false}, {"d": "2027-06-19", "hol": false, "sdd": false}, {"d": "2027-06-20", "hol": false, "sdd": false}], "n": 5, "dept": "S", "cell": null}, {"mon": "2027-06-21", "days": [{"d": "2027-06-21", "hol": false, "sdd": false}, {"d": "2027-06-22", "hol": false, "sdd": false}, {"d": "2027-06-23", "hol": false, "sdd": false}, {"d": "2027-06-24", "hol": false, "sdd": false}, {"d": "2027-06-25", "hol": false, "sdd": false}, {"d": "2027-06-26", "hol": false, "sdd": false}, {"d": "2027-06-27", "hol": false, "sdd": false}], "n": 5, "dept": "Q", "cell": null}, {"mon": "2027-06-28", "days": [{"d": "2027-06-28", "hol": false, "sdd": false}, {"d": "2027-06-29", "hol": false, "sdd": false}, {"d": "2027-06-30", "hol": false, "sdd": false}, {"d": "2027-07-01", "hol": false, "sdd": false}, {"d": "2027-07-02", "hol": false, "sdd": true}, {"d": "2027-07-03", "hol": false, "sdd": false}, {"d": "2027-07-04", "hol": false, "sdd": false}], "n": 5, "dept": "Q", "cell": null}, {"mon": "2027-07-05", "days": [{"d": "2027-07-05", "hol": false, "sdd": false}, {"d": "2027-07-06", "hol": false, "sdd": false}, {"d": "2027-07-07", "hol": false, "sdd": false}, {"d": "2027-07-08", "hol": false, "sdd": false}, {"d": "2027-07-09", "hol": false, "sdd": false}, {"d": "2027-07-10", "hol": false, "sdd": false}, {"d": "2027-07-11", "hol": false, "sdd": false}], "n": 5, "dept": "W", "cell": null}, {"mon": "2027-07-12", "days": [{"d": "2027-07-12", "hol": false, "sdd": false}, {"d": "2027-07-13", "hol": false, "sdd": false}, {"d": "2027-07-14", "hol": false, "sdd": false}, {"d": "2027-07-15", "hol": false, "sdd": false}, {"d": "2027-07-16", "hol": false, "sdd": false}, {"d": "2027-07-17", "hol": false, "sdd": false}, {"d": "2027-07-18", "hol": false, "sdd": false}], "n": 5, "dept": "W", "cell": null}, {"mon": "2027-07-19", "days": [{"d": "2027-07-19", "hol": true, "sdd": false}, {"d": "2027-07-20", "hol": false, "sdd": false}, {"d": "2027-07-21", "hol": false, "sdd": false}, {"d": "2027-07-22", "hol": false, "sdd": false}, {"d": "2027-07-23", "hol": false, "sdd": false}, {"d": "2027-07-24", "hol": false, "sdd": false}, {"d": "2027-07-25", "hol": false, "sdd": false}], "n": 4, "dept": "U", "cell": null}, {"mon": "2027-07-26", "days": [{"d": "2027-07-26", "hol": false, "sdd": false}, {"d": "2027-07-27", "hol": false, "sdd": false}, {"d": "2027-07-28", "hol": false, "sdd": false}, {"d": "2027-07-29", "hol": false, "sdd": false}, {"d": "2027-07-30", "hol": false, "sdd": true}, {"d": "2027-07-31", "hol": false, "sdd": false}, {"d": "2027-08-01", "hol": false, "sdd": false}], "n": 5, "dept": "U", "cell": null}, {"mon": "2027-08-02", "days": [{"d": "2027-08-02", "hol": true, "sdd": false}, {"d": "2027-08-03", "hol": true, "sdd": false}, {"d": "2027-08-04", "hol": true, "sdd": false}, {"d": "2027-08-05", "hol": true, "sdd": false}, {"d": "2027-08-06", "hol": true, "sdd": false}, {"d": "2027-08-07", "hol": false, "sdd": false}, {"d": "2027-08-08", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": "夏季休業"}, {"mon": "2027-08-09", "days": [{"d": "2027-08-09", "hol": true, "sdd": false}, {"d": "2027-08-10", "hol": true, "sdd": false}, {"d": "2027-08-11", "hol": true, "sdd": false}, {"d": "2027-08-12", "hol": true, "sdd": false}, {"d": "2027-08-13", "hol": true, "sdd": false}, {"d": "2027-08-14", "hol": false, "sdd": false}, {"d": "2027-08-15", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": null}, {"mon": "2027-08-16", "days": [{"d": "2027-08-16", "hol": true, "sdd": false}, {"d": "2027-08-17", "hol": true, "sdd": false}, {"d": "2027-08-18", "hol": true, "sdd": false}, {"d": "2027-08-19", "hol": true, "sdd": false}, {"d": "2027-08-20", "hol": true, "sdd": false}, {"d": "2027-08-21", "hol": false, "sdd": false}, {"d": "2027-08-22", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": null}, {"mon": "2027-08-23", "days": [{"d": "2027-08-23", "hol": true, "sdd": false}, {"d": "2027-08-24", "hol": true, "sdd": false}, {"d": "2027-08-25", "hol": true, "sdd": false}, {"d": "2027-08-26", "hol": true, "sdd": false}, {"d": "2027-08-27", "hol": true, "sdd": false}, {"d": "2027-08-28", "hol": false, "sdd": false}, {"d": "2027-08-29", "hol": false, "sdd": false}], "n": null, "dept": null, "cell": null}, {"mon": "2027-08-30", "days": [{"d": "2027-08-30", "hol": false, "sdd": false}, {"d": "2027-08-31", "hol": false, "sdd": false}, {"d": "2027-09-01", "hol": false, "sdd": false}, {"d": "2027-09-02", "hol": false, "sdd": false}, {"d": "2027-09-03", "hol": false, "sdd": false}, {"d": "2027-09-04", "hol": false, "sdd": false}, {"d": "2027-09-05", "hol": false, "sdd": false}], "n": 5, "dept": "AA", "cell": null}, {"mon": "2027-09-06", "days": [{"d": "2027-09-06", "hol": false, "sdd": false}, {"d": "2027-09-07", "hol": false, "sdd": false}, {"d": "2027-09-08", "hol": false, "sdd": false}, {"d": "2027-09-09", "hol": false, "sdd": false}, {"d": "2027-09-10", "hol": false, "sdd": false}, {"d": "2027-09-11", "hol": false, "sdd": false}, {"d": "2027-09-12", "hol": false, "sdd": false}], "n": 5, "dept": "AA", "cell": null}, {"mon": "2027-09-13", "days": [{"d": "2027-09-13", "hol": false, "sdd": false}, {"d": "2027-09-14", "hol": false, "sdd": false}, {"d": "2027-09-15", "hol": false, "sdd": false}, {"d": "2027-09-16", "hol": false, "sdd": false}, {"d": "2027-09-17", "hol": false, "sdd": false}, {"d": "2027-09-18", "hol": false, "sdd": false}, {"d": "2027-09-19", "hol": false, "sdd": false}], "n": 5, "dept": "Y", "cell": null}, {"mon": "2027-09-20", "days": [{"d": "2027-09-20", "hol": true, "sdd": false}, {"d": "2027-09-21", "hol": false, "sdd": false}, {"d": "2027-09-22", "hol": false, "sdd": false}, {"d": "2027-09-23", "hol": true, "sdd": false}, {"d": "2027-09-24", "hol": false, "sdd": true}, {"d": "2027-09-25", "hol": false, "sdd": false}, {"d": "2027-09-26", "hol": false, "sdd": false}], "n": 3, "dept": "Y", "cell": null}, {"mon": "2027-09-27", "days": [{"d": "2027-09-27", "hol": false, "sdd": false}, {"d": "2027-09-28", "hol": false, "sdd": false}, {"d": "2027-09-29", "hol": false, "sdd": false}, {"d": "2027-09-30", "hol": false, "sdd": false}, {"d": "2027-10-01", "hol": false, "sdd": false}, {"d": "2027-10-02", "hol": false, "sdd": false}, {"d": "2027-10-03", "hol": false, "sdd": false}], "n": 5, "dept": "AE", "cell": null}, {"mon": "2027-10-04", "days": [{"d": "2027-10-04", "hol": false, "sdd": false}, {"d": "2027-10-05", "hol": false, "sdd": false}, {"d": "2027-10-06", "hol": false, "sdd": false}, {"d": "2027-10-07", "hol": false, "sdd": false}, {"d": "2027-10-08", "hol": false, "sdd": false}, {"d": "2027-10-09", "hol": false, "sdd": false}, {"d": "2027-10-10", "hol": false, "sdd": false}], "n": 5, "dept": "AE", "cell": null}, {"mon": "2027-10-11", "days": [{"d": "2027-10-11", "hol": true, "sdd": false}, {"d": "2027-10-12", "hol": false, "sdd": false}, {"d": "2027-10-13", "hol": false, "sdd": false}, {"d": "2027-10-14", "hol": false, "sdd": false}, {"d": "2027-10-15", "hol": false, "sdd": false}, {"d": "2027-10-16", "hol": false, "sdd": false}, {"d": "2027-10-17", "hol": false, "sdd": false}], "n": 4, "dept": "AC", "cell": null}, {"mon": "2027-10-18", "days": [{"d": "2027-10-18", "hol": false, "sdd": false}, {"d": "2027-10-19", "hol": false, "sdd": false}, {"d": "2027-10-20", "hol": false, "sdd": false}, {"d": "2027-10-21", "hol": false, "sdd": false}, {"d": "2027-10-22", "hol": false, "sdd": true}, {"d": "2027-10-23", "hol": false, "sdd": false}, {"d": "2027-10-24", "hol": false, "sdd": false}], "n": 5, "dept": "AC", "cell": null}, {"mon": "2027-10-25", "days": [{"d": "2027-10-25", "hol": false, "sdd": false}, {"d": "2027-10-26", "hol": false, "sdd": false}, {"d": "2027-10-27", "hol": false, "sdd": false}, {"d": "2027-10-28", "hol": false, "sdd": false}, {"d": "2027-10-29", "hol": false, "sdd": false}, {"d": "2027-10-30", "hol": false, "sdd": false}, {"d": "2027-10-31", "hol": false, "sdd": false}], "n": 5, "dept": "AI", "cell": null}, {"mon": "2027-11-01", "days": [{"d": "2027-11-01", "hol": false, "sdd": false}, {"d": "2027-11-02", "hol": false, "sdd": false}, {"d": "2027-11-03", "hol": true, "sdd": false}, {"d": "2027-11-04", "hol": false, "sdd": false}, {"d": "2027-11-05", "hol": false, "sdd": false}, {"d": "2027-11-06", "hol": false, "sdd": false}, {"d": "2027-11-07", "hol": false, "sdd": false}], "n": 4, "dept": "AI", "cell": null}, {"mon": "2027-11-08", "days": [{"d": "2027-11-08", "hol": false, "sdd": false}, {"d": "2027-11-09", "hol": false, "sdd": false}, {"d": "2027-11-10", "hol": false, "sdd": false}, {"d": "2027-11-11", "hol": false, "sdd": false}, {"d": "2027-11-12", "hol": false, "sdd": false}, {"d": "2027-11-13", "hol": false, "sdd": false}, {"d": "2027-11-14", "hol": false, "sdd": false}], "n": 5, "dept": "AG", "cell": null}, {"mon": "2027-11-15", "days": [{"d": "2027-11-15", "hol": false, "sdd": false}, {"d": "2027-11-16", "hol": false, "sdd": false}, {"d": "2027-11-17", "hol": false, "sdd": false}, {"d": "2027-11-18", "hol": false, "sdd": false}, {"d": "2027-11-19", "hol": false, "sdd": true}, {"d": "2027-11-20", "hol": false, "sdd": false}, {"d": "2027-11-21", "hol": false, "sdd": false}], "n": 5, "dept": "AG", "cell": null}]};
+var NAMES = DATA.names;
+var DEPT_KEYS = Object.keys(NAMES);
+var SHORT = {M:"消化器内科",O:"消化器外科",Q:"呼吸器内科",S:"呼吸器外科",U:"脳神経内科",W:"脳外・内分泌",Y:"循環器内科",AA:"心臓血管外科",
+  AC:"麻酔・薬剤部",AE:"血内・病理",AG:"整形・リハ",AI:"乳腺外科",AK:"耳鼻・口腔外",AM:"放射線科",AO:"泌尿器科",AQ:"皮膚・形成",
+  AS:"膠原病・安全",AU:"腎臓・先端",AW:"産婦・眼科",AY:"小児・感染"};
+var HOLI = {"2026-12-28":"年末年始","2026-12-29":"年末年始","2026-12-30":"年末年始","2026-12-31":"年末年始","2027-01-01":"元日",
+ "2027-01-11":"成人の日","2027-02-11":"建国記念の日","2027-02-23":"天皇誕生日","2027-03-21":"春分の日","2027-03-22":"振替休日",
+ "2027-04-29":"昭和の日","2027-05-03":"憲法記念日","2027-05-04":"みどりの日","2027-05-05":"こどもの日",
+ "2027-07-19":"海の日","2027-08-11":"山の日","2027-09-20":"敬老の日","2027-09-23":"秋分の日","2027-10-11":"スポーツの日",
+ "2027-11-03":"文化の日","2027-11-23":"勤労感謝の日"};
+var BRK_SHORT = {"年末年始休み":"年末年始","春季休業":"春休み","ゴールデンウィーク休み":"GW","夏季休業":"夏休み"};
+var CATS = { "実習":"#0f766e", "試験・レポート":"#ef4444", "部活":"#f97316", "バイト":"#4f46e5", "その他":"#6b7280" };
+
+// 2026/12/3時点で決まっていた学外の実習先（初期データ。アプリ内で編集・削除できる）
+var DEF_RULES = [
+  {id:"def-1", from:"2027-01-18", to:"2027-01-29", dows:[], site:"西部医療センター", tag:"西部"},
+  {id:"def-2", from:"2027-02-15", to:"2027-02-26", dows:[], site:"安城厚生病院", tag:"安城", stay:"no"},
+  {id:"def-3", from:"2027-05-10", to:"2027-05-14", dows:[], site:"豊川市民病院", tag:"豊川", stay:"yes"},
+  {id:"def-4", from:"2027-05-17", to:"2027-05-21", dows:[], site:"刈谷豊田総合病院", tag:"刈総", stay:"yes"},
+  {id:"def-5", from:"2027-05-31", to:"2027-06-04", dows:[], site:"東部医療センター", tag:"東部"},
+  {id:"def-6", from:"2027-06-07", to:"2027-06-18", dows:[3], site:"刈谷豊田総合病院", tag:"刈総"},
+  {id:"def-7", from:"2027-07-19", to:"2027-07-30", dows:[], site:"東部医療センター", tag:"東部"}
+].map(function(r){ return Object.assign({dept:"", status:"", stay:"", memo:""}, r); });
+
+var initialData = { events: [], rules: JSON.parse(JSON.stringify(DEF_RULES)), lastBackup: null };
+
+// ── 状態 ──
+var S = {
+  data: null,
+  view: "month",
+  currentWeek: null,
+  modal: null
+};
+
+// ── ユーティリティ ──
+function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function pad(n){ return String(n).padStart(2,"0"); }
+function todayStr(){ return ymd(new Date()); }
+function pd(s){ var a=s.split("-"); return new Date(+a[0], +a[1]-1, +a[2]); }
+function addDays(s,n){ var d=pd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function dowJP(s){ return WD[pd(s).getDay()]; }
+function mmdd(s){ var d=pd(s); return (d.getMonth()+1)+"/"+d.getDate(); }
+function mdw(s){ return mmdd(s)+"("+dowJP(s)+")"; }
+function mondayOf(s){ var d=pd(s), w=d.getDay(); d.setDate(d.getDate()-(w===0?6:w-1)); return ymd(d); }
+function isDate(v){ return typeof v==="string" && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+function newId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function el(tag, attrs, children){
+  var e=document.createElement(tag);
+  if(attrs) for(var k in attrs){
+    if(k==="style") e.style.cssText=attrs[k];
+    else if(k==="class") e.className=attrs[k];
+    else if(k.slice(0,2)==="on") e.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+    else if(k==="html") e.innerHTML=attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if(children!=null){
+    if(!Array.isArray(children)) children=[children];
+    children.forEach(function(c){ if(c==null||c===false) return; e.appendChild(typeof c==="object"?c:document.createTextNode(String(c))); });
+  }
+  return e;
+}
+
+// ── 元の表（確定版シート）から作る土台 ──
+var hueMap={}; (function(){ var i=0; DATA.weeks.forEach(function(w){ if(w.dept && !(w.dept in hueMap)){ hueMap[w.dept]=Math.round((i*137.508+195)%360); i++; } }); })();
+function deptColor(k){ var h=k in hueMap?hueMap[k]:175; return { bg:"hsl("+h+",62%,92%)", bar:"hsl("+h+",48%,46%)", ink:"hsl("+h+",50%,30%)" }; }
+var SEGS=[];
+DATA.weeks.forEach(function(w){
+  var last=SEGS[SEGS.length-1], key=w.dept||"BREAK";
+  if(last && last.key===key) last.weeks.push(w); else SEGS.push({key:key, dept:w.dept, weeks:[w]});
+});
+SEGS.forEach(function(s){
+  s.start=s.weeks[0].days[0].d; s.end=s.weeks[s.weeks.length-1].days[4].d;
+  if(!s.dept){ var l=s.weeks.map(function(w){return w.cell;}).filter(Boolean)[0]; s.name = l==="GW"?"ゴールデンウィーク休み":(l||"年末年始休み"); }
+});
+var DEPT_SEGS=SEGS.filter(function(s){return s.dept;});
+DEPT_SEGS.forEach(function(s){ var all=DEPT_SEGS.filter(function(t){return t.dept===s.dept;}); s.part = all.length>1 ? all.indexOf(s)+1 : 0; });
+var BASE={};
+DATA.weeks.forEach(function(w){ var seg=SEGS.filter(function(s){return s.weeks.indexOf(w)>=0;})[0];
+  w.days.forEach(function(d,i){ BASE[d.d]={dept:w.dept, hol:d.hol, sdd:d.sdd, weekend:i>=5, work:!(i>=5||d.hol||!w.dept), seg:seg, mon:w.mon}; });
+});
+var FIRST=DATA.weeks[0].days[0].d, LAST=DATA.weeks[DATA.weeks.length-1].days[6].d;
+var CAL_START="2026-12-01", CAL_END="2027-11-30";
+
+// ── 実習の変更を反映した日ごとの状態 ──
+var DAY={};
+function compute(){
+  DAY={};
+  Object.keys(BASE).forEach(function(s){ DAY[s]=Object.assign({}, BASE[s], {site:null, rules:[], deptChanged:false, statusChanged:""}); });
+  S.data.rules.forEach(function(r){
+    for(var s=(r.from<FIRST?FIRST:r.from); s<=r.to && s<=LAST; s=addDays(s,1)){
+      var x=DAY[s]; if(!x) continue;
+      if(r.dows && r.dows.length && r.dows.indexOf(pd(s).getDay())<0) continue;
+      x.rules.push(r);
+      if(r.status==="off"){ x.work=false; x.statusChanged="off"; }
+      if(r.status==="work"){ x.work=true; x.statusChanged="work"; }
+      if(r.dept){ x.dept=r.dept; x.deptChanged=true; }
+      if(r.site) x.site={name:r.site, tag:r.tag||r.site.slice(0,2), stay:r.stay||(x.site&&x.site.name===r.site?x.site.stay:"")};
+      else if(r.stay) x.site = x.site ? Object.assign({}, x.site, {stay:r.stay}) : {name:"", tag:"", stay:r.stay};
+    }
+  });
+}
+function segDays(seg){ return Object.keys(DAY).filter(function(s){ return DAY[s].seg===seg && DAY[s].work; }).length; }
+function offReason(s,x){
+  if(x.statusChanged==="off") return "休み（自分で変更）";
+  if(HOLI[s]) return HOLI[s];
+  if(!x.seg.dept && !x.weekend) return x.seg.name;
+  return pd(s).getDay()===0?"日曜":pd(s).getDay()===6?"土曜":"休み";
+}
+function dowLabel(d){
+  if(!d||!d.length||d.length===7) return "";
+  if(d.length===5 && [1,2,3,4,5].every(function(n){return d.indexOf(n)>=0;})) return "";
+  return [1,2,3,4,5,6,0].filter(function(n){return d.indexOf(n)>=0;}).map(function(n){return WD[n];}).join("・")+"曜のみ";
+}
+function ruleWhen(r){ var w=(r.from===r.to?mdw(r.from):mmdd(r.from)+"〜"+mmdd(r.to)); var dl=dowLabel(r.dows); return dl?w+"（"+dl+"）":w; }
+function ruleText(r){
+  var p=[];
+  if(r.site) p.push(r.site);
+  if(r.dept) p.push("診療科→"+NAMES[r.dept]);
+  if(r.status==="off") p.push("休みにする");
+  if(r.status==="work") p.push("実習日にする");
+  if(r.stay==="yes") p.push("宿泊あり");
+  if(r.stay==="no") p.push("宿泊なし");
+  return p.join(" ・ ");
+}
+function segRules(seg){ return S.data.rules.filter(function(r){ return r.from<=seg.end && r.to>=seg.start; }); }
+function eventsOn(date){
+  return S.data.events.filter(function(e){return e.date===date;}).sort(function(a,b){
+    if(!a.startTime && !b.startTime) return 0; if(!a.startTime) return 1; if(!b.startTime) return -1;
+    return a.startTime.localeCompare(b.startTime);
+  });
+}
+function backupOverdue(){
+  if(!S.data.events.length && S.data.rules.length===DEF_RULES.length) return false;
+  if(!S.data.lastBackup) return true;
+  return (Date.now()-new Date(S.data.lastBackup).getTime()) > 14*24*60*60*1000;
+}
+
+// ── 保存 / 読込 ──
+function cleanData(p){
+  p=p||{};
+  var ev=(Array.isArray(p.events)?p.events:[]).filter(function(e){ return e && isDate(e.date) && typeof e.title==="string"; }).map(function(e){
+    return { id:String(e.id||newId()), date:e.date, title:e.title.slice(0,100), category:CATS[e.category]?e.category:"その他",
+      color:CATS[e.category]||CATS["その他"], hasTime:!!(e.startTime), startTime:/^\d\d:\d\d$/.test(e.startTime||"")?e.startTime:"",
+      endTime:/^\d\d:\d\d$/.test(e.endTime||"")?e.endTime:"", memo:typeof e.memo==="string"?e.memo.slice(0,1000):"" };
+  });
+  var ru=(Array.isArray(p.rules)?p.rules:initialData.rules).filter(function(r){ return r && isDate(r.from) && isDate(r.to); }).map(function(r){
+    return { id:String(r.id||newId()), from:r.from, to:r.to<r.from?r.from:r.to,
+      dows:Array.isArray(r.dows)?r.dows.filter(function(n){return n>=0&&n<=6;}):[],
+      site:typeof r.site==="string"?r.site.slice(0,60):"", tag:typeof r.tag==="string"?r.tag.slice(0,4):"",
+      stay:r.stay==="yes"||r.stay==="no"?r.stay:"", status:r.status==="off"||r.status==="work"?r.status:"",
+      dept:DEPT_KEYS.indexOf(r.dept)>=0?r.dept:"", memo:typeof r.memo==="string"?r.memo.slice(0,300):"" };
+  });
+  return { events:ev, rules:ru, lastBackup:p.lastBackup||null };
+}
+// 旧版（試作のカレンダー）で入れた予定を引き継ぐ
+function migrateOld(){
+  try{
+    var o=JSON.parse(localStorage.getItem(OLD_KEY)||"null"); if(!o) return null;
+    var d=JSON.parse(JSON.stringify(initialData));
+    Object.keys(o).forEach(function(k){
+      var e=o[k];
+      if(e && e.kind==="rule"){
+        if(/^def-\d+$/.test(e.id)){ d.rules=d.rules.filter(function(r){return r.id!==e.id;}); if(e.deleted) return; }
+        d.rules.push(e);
+      } else if(e && e.date){
+        d.events.push({id:e.id, date:e.date, title:e.title, category:"その他", startTime:e.start||"", endTime:e.end||"", memo:e.memo||""});
+      }
+    });
+    return cleanData(d);
+  }catch(e){ return null; }
+}
+function load(){
+  var main=null, bak=null;
+  try{ var r=localStorage.getItem(STORAGE_KEY); if(r) main=cleanData(JSON.parse(r)); }catch(e){ main=null; }
+  try{ var b=localStorage.getItem(BACKUP_KEY); if(b) bak=cleanData(JSON.parse(b)); }catch(e){ bak=null; }
+  if(main) return main;
+  if(bak) return bak;
+  return migrateOld() || JSON.parse(JSON.stringify(initialData));
+}
+function save(){
+  try{
+    var json=JSON.stringify(S.data);
+    localStorage.setItem(STORAGE_KEY, json);
+    localStorage.setItem(BACKUP_KEY, json);
+  }catch(e){ toast("この端末に保存できませんでした"); }
+  
+}
+function saveAndRefresh(){ save(); compute(); S._needsBgRefresh=true; }
+
+/* ===== 描画・UI ===== */
+var ST = {
+  navBtn: "width:40px;height:40px;border-radius:10px;border:1px solid #d8dcec;background:#fff;color:#0f766e;font-size:20px;cursor:pointer;",
+  addBtn: "background:#0f766e;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;",
+  ghostBtn: "background:#fff;color:#0f766e;border:1px solid #d8dcec;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;",
+  input: "width:100%;background:#f5f6fa;border:1px solid #d8dcec;border-radius:8px;color:#1f2937;padding:8px 12px;font-size:16px;margin-top:4px;margin-bottom:12px;box-sizing:border-box;-webkit-appearance:none;appearance:none;",
+  label: "font-size:12px;color:#6b7280;display:block;",
+  card: "background:#fff;border:1px solid #e2e5ee;border-radius:12px;padding:14px 16px;",
+  offBg: "#eceef2", offInk: "#9ca3af", hol: "#dc2626", sat: "#2563eb", sdd: "#be185d", main: "#134e4a", accent: "#0f766e"
+};
+var ROOT=null;
+
+function render(){
+  if(!ROOT) ROOT=document.getElementById("root");
+  var existingModal=document.getElementById("modalOverlay");
+  if(S._bgBuilt && S.view===S._bgView){
+    if(S.modal){
+      if(S._needsBgRefresh){ /* 背景も作り直す */ }
+      else { if(existingModal) ROOT.replaceChild(S.modal, existingModal); else ROOT.appendChild(S.modal); return; }
+    } else if(existingModal && !S._needsBgRefresh){ ROOT.removeChild(existingModal); return; }
+  }
+  S._needsBgRefresh=false;
+  S._scrollBeforeRender=(window.scrollY||document.documentElement.scrollTop||0);
+  ROOT.innerHTML="";
+  ROOT.appendChild(header());
+  var content=el("div",{style:"padding:12px 8px 40px;max-width:900px;margin:0 auto;min-height:70vh;"});
+  attachSwipe(content, function(){ goTab(-1); }, function(){ goTab(1); });
+  if(S.view==="week") content.appendChild(viewWeek());
+  else if(S.view==="month") content.appendChild(viewMonth());
+  else content.appendChild(viewList());
+  ROOT.appendChild(content);
+  if(S.modal) ROOT.appendChild(S.modal);
+  S._bgBuilt=true; S._bgView=S.view;
+  var h=document.getElementById("appHeader");
+  if(h) document.documentElement.style.setProperty("--hdrH", h.offsetHeight+"px");
+}
+function setView(v){
+  if(S.view==="month" && v!=="month" && S._monthScrollHandler){ window.removeEventListener("scroll", S._monthScrollHandler); S._monthScrollHandler=null; }
+  S.view=v;
+  if(v==="month") S._monthScrollTo = S._monthScrollTo || "today";
+  else window.scrollTo(0,0);
+  render();
+}
+function goTab(dir){ var i=TAB_ORDER.indexOf(S.view), n=i+dir; if(n<0||n>=TAB_ORDER.length) return; setView(TAB_ORDER[n]); }
+function attachSwipe(node, onPrev, onNext){
+  var sx=0, sy=0, st=0, multi=false;
+  node.addEventListener("touchstart", function(e){ multi=e.touches.length>1; sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); }, {passive:true});
+  node.addEventListener("touchend", function(e){
+    if(multi) return;
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy, dt=Date.now()-st;
+    if(dt>500 || Math.abs(dx)<90 || Math.abs(dx)<Math.abs(dy)*2) return;
+    dx>0 ? onPrev() : onNext();
+  }, {passive:true});
+}
+
+function header(){
+  var gearBtn=el("button",{style:"position:absolute;right:0;top:50%;transform:translateY(-50%);background:#f5f6fa;border:1px solid #d8dcec;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer;line-height:1;",onclick:openSettings,"aria-label":"設定"},["⚙"]);
+  if(backupOverdue()) gearBtn.appendChild(el("span",{style:"position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #fff;"}));
+  var todayBtn=el("button",{style:"position:absolute;left:0;top:50%;transform:translateY(-50%);background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;height:40px;padding:0 10px;font-size:13px;font-weight:700;color:#0f766e;cursor:pointer;",onclick:goToday},["今日"]);
+  var title=el("div",{style:"text-align:center;line-height:1.2;"},[
+    el("div",{style:"font-size:18px;font-weight:800;color:"+ST.main+";"},[
+      el("span",{style:"border:2px solid "+ST.main+";border-radius:6px;padding:0 5px;margin-right:6px;"},["G2"]), "臨床実習"]),
+    el("div",{style:"font-size:11px;color:#6b7280;margin-top:3px;"},["CC-1　2026/12/21〜2027/11/19"])
+  ]);
+  var top=el("div",{style:"position:relative;display:flex;justify-content:center;align-items:center;margin-bottom:12px;min-height:44px;"},[todayBtn, title, gearBtn]);
+  var tabs=el("div",{style:"display:flex;gap:6px;"});
+  var labels={week:"週",month:"月",list:"実習一覧"};
+  TAB_ORDER.forEach(function(v){
+    var active=S.view===v;
+    tabs.appendChild(el("button",{
+      style:"flex:1;padding:12px 4px;border-radius:10px 10px 0 0;border:none;cursor:pointer;font-size:15px;"+
+        "background:"+(active?ST.main:"#eef2f2")+";color:"+(active?"#fff":"#64748b")+";font-weight:"+(active?"700":"500")+";",
+      onclick:function(){ if(v==="month") S._monthScrollTo="today"; setView(v); }
+    },[labels[v]]));
+  });
+  return el("div",{id:"appHeader",style:"background:#fff;border-bottom:2px solid "+ST.main+";padding:12px 16px 0;position:sticky;top:0;z-index:50;"},[top,tabs]);
+}
+
+// 実習の1行表示（週ビュー・日別詳細で共通）
+function practiceBlock(date, big){
+  var x=DAY[date];
+  if(!x) return el("div",{style:"font-size:12px;color:#cbd5e1;padding:4px 0;"},[date<FIRST?"CC-1 開始前":"CC-1 終了後"]);
+  if(!x.work){
+    return el("div",{style:"background:"+ST.offBg+";border-radius:6px;padding:"+(big?"10px 12px":"6px 10px")+";display:flex;align-items:center;gap:8px;"},[
+      el("span",{style:"font-size:11px;font-weight:800;color:#fff;background:"+ST.offInk+";border-radius:4px;padding:1px 6px;"},["休"]),
+      el("span",{style:"font-size:"+(big?"14px":"13px")+";color:#6b7280;font-weight:600;"},[offReason(date,x)])
+    ]);
+  }
+  var c=deptColor(x.dept);
+  var badges=el("div",{style:"display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;"});
+  if(x.site && x.site.name) badges.appendChild(el("span",{style:"font-size:11px;font-weight:700;background:#0f766e;color:#fff;border-radius:4px;padding:1px 6px;"},[x.site.name]));
+  if(x.site && x.site.stay==="yes") badges.appendChild(el("span",{style:"font-size:11px;font-weight:700;border:1px solid #0f766e;color:#0f766e;border-radius:4px;padding:0 6px;"},["宿泊あり"]));
+  if(x.site && x.site.stay==="no") badges.appendChild(el("span",{style:"font-size:11px;border:1px solid #d8dcec;color:#6b7280;border-radius:4px;padding:0 6px;"},["宿泊なし"]));
+  if(x.sdd) badges.appendChild(el("span",{style:"font-size:11px;font-weight:700;background:"+ST.sdd+";color:#fff;border-radius:4px;padding:1px 6px;"},["午後 SDD"]));
+  if(x.deptChanged || x.statusChanged==="work") badges.appendChild(el("span",{style:"font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 6px;"},["変更あり"]));
+  return el("div",{style:"background:"+c.bg+";border-left:4px solid "+c.bar+";border-radius:0 6px 6px 0;padding:"+(big?"10px 12px":"6px 10px")+";"},[
+    el("div",{style:"font-size:"+(big?"15px":"14px")+";font-weight:700;color:"+c.ink+";"},[x.dept?NAMES[x.dept]:"実習"]),
+    badges.childNodes.length?badges:null
+  ]);
+}
+function eventChip(e, big){
+  return el("div",{style:"background:"+e.color+"18;border-left:4px solid "+e.color+";border-radius:0 6px 6px 0;padding:6px 10px;"},[
+    el("div",{style:"font-size:14px;color:#1f2937;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"},[(e.startTime?e.startTime+(e.endTime?"〜"+e.endTime:"")+" ":"")+e.title]),
+    big&&e.memo ? el("div",{style:"font-size:12px;color:#6b7280;white-space:pre-wrap;"},[e.memo]) : el("div",{style:"font-size:11px;color:"+e.color+";"},[e.category])
+  ]);
+}
+
+// ── 週ビュー ──
+function viewWeek(){
+  if(!S.currentWeek) S.currentWeek=mondayOf(todayStr()<FIRST?FIRST:todayStr());
+  var days=[]; for(var i=0;i<7;i++) days.push(addDays(S.currentWeek,i));
+  var head=el("div",{style:"display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"},[
+    el("button",{style:ST.navBtn,onclick:function(){ shiftWeek(-7); }},["‹"]),
+    el("div",{style:"font-size:15px;font-weight:700;color:"+ST.accent+";"},[mmdd(days[0])+" 〜 "+mmdd(days[6])]),
+    el("button",{style:ST.navBtn,onclick:function(){ shiftWeek(7); }},["›"])
+  ]);
+  var grid=el("div",{style:"display:flex;flex-direction:column;gap:8px;"});
+  days.forEach(function(date){
+    var isToday=date===todayStr(), x=DAY[date], w=pd(date).getDay();
+    var off = x && !x.work;
+    var cell=el("div",{style:"background:"+(isToday?"#f0fdfa":(off?"#f7f8fa":"#fff"))+";border:"+(isToday?"2px solid #14b8a6":"1px solid #e2e5ee")+";border-radius:12px;padding:10px 12px;display:flex;gap:12px;align-items:flex-start;min-width:0;cursor:pointer;",
+      onclick:function(){ openDayDetail(date); }});
+    var numColor = HOLI[date]||w===0 ? ST.hol : (w===6 ? ST.sat : "#1f2937");
+    cell.appendChild(el("div",{style:"flex-shrink:0;width:52px;text-align:center;"},[
+      el("div",{style:"font-size:11px;font-weight:700;color:"+(HOLI[date]||w===0?ST.hol:w===6?ST.sat:"#6b7280")+";"},["("+WD[w]+")"]),
+      el("div",{style:"font-size:20px;font-weight:700;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:2px auto 0;"+(isToday?"color:#fff;background:#0f766e;":"color:"+numColor+";")},[String(pd(date).getDate())])
+    ]));
+    var col=el("div",{style:"flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;"});
+    col.appendChild(practiceBlock(date,false));
+    eventsOn(date).forEach(function(e){ col.appendChild(eventChip(e,false)); });
+    cell.appendChild(col);
+    grid.appendChild(cell);
+  });
+  return el("div",{},[head,grid]);
+}
+function shiftWeek(n){ S.currentWeek=addDays(S.currentWeek,n); S._needsBgRefresh=true; render(); }
+
+// ── 月ビュー（2026年12月〜2027年11月を縦に続けて表示） ──
+function viewMonth(){
+  var label=el("div",{id:"monthLabel",style:"font-size:16px;font-weight:700;color:"+ST.accent+";"},[""]);
+  var head=el("div",{style:"display:flex;align-items:center;justify-content:space-between;padding:6px 0;"},[
+    el("button",{style:ST.navBtn,onclick:function(){ jumpMonth(-1); }},["‹"]),
+    label,
+    el("button",{style:ST.navBtn,onclick:function(){ jumpMonth(1); }},["›"])
+  ]);
+  var dow=el("div",{style:"display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding-bottom:4px;"});
+  DAYS.forEach(function(d,i){ dow.appendChild(el("div",{style:"text-align:center;font-size:11px;font-weight:700;color:"+(i===6?ST.hol:i===5?ST.sat:"#9ca3af")+";"},[d])); });
+  var sticky=el("div",{style:"position:sticky;top:var(--hdrH,120px);background:#fff;z-index:20;"},[head,dow]);
+  var body=el("div",{id:"monthBody"});
+  var cur=mondayOf(CAL_START), end=CAL_END, weekDays=[], lastSep=null;
+  var anchors={};
+  while(cur<=end || weekDays.length){
+    weekDays.push(cur);
+    if(weekDays.length===7){
+      var first=weekDays.filter(function(s){ return pd(s).getDate()===1 && s>=CAL_START && s<=CAL_END; })[0];
+      if(first){
+        var fd=pd(first); lastSep=fd.getMonth();
+        var key=fd.getFullYear()+"-"+(fd.getMonth()+1);
+        var sep=el("div",{"data-sep":key,style:"display:flex;align-items:center;gap:10px;margin:14px 0 6px;scroll-margin-top:calc(var(--hdrH,120px) + 80px);"},[
+          el("div",{style:"flex:1;height:2px;background:#99f6e4;"}),
+          el("div",{style:"font-size:15px;font-weight:800;color:"+ST.accent+";background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:4px 14px;"},[fd.getFullYear()+"年 "+(fd.getMonth()+1)+"月"]),
+          el("div",{style:"flex:1;height:2px;background:#99f6e4;"})
+        ]);
+        anchors[key]=sep; body.appendChild(sep);
+      }
+      var row=el("div",{style:"display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;"});
+      var sepM=lastSep;
+      weekDays.forEach(function(s){ var c=monthDayCell(s, sepM); if(s===todayStr()) anchors.today=c; row.appendChild(c); });
+      body.appendChild(row);
+      weekDays=[];
+      if(cur>end) break;
+    }
+    cur=addDays(cur,1);
+  }
+  var wrap=el("div",{},[sticky, body]);
+
+  if(S._monthScrollHandler) window.removeEventListener("scroll", S._monthScrollHandler);
+  S._monthScrollHandler=function(){ if(S.view==="month") updateMonthLabel(); };
+  window.addEventListener("scroll", S._monthScrollHandler, {passive:true});
+
+  var target=S._monthScrollTo; S._monthScrollTo=null;
+  var keep=S._scrollBeforeRender;
+  setTimeout(function(){
+    if(target==="today"){
+      var t=todayStr(), k;
+      if(t<CAL_START||t>CAL_END){ k=t<CAL_START?"2026-12":"2027-11"; }
+      else { var d=pd(t); k=d.getFullYear()+"-"+(d.getMonth()+1); }
+      var a=anchors[k]; if(a){ var y=a.getBoundingClientRect().top+window.scrollY-(document.getElementById("appHeader").offsetHeight+72); window.scrollTo(0, Math.max(0,y)); }
+    } else if(target && anchors[target]){
+      var a2=anchors[target]; var y2=a2.getBoundingClientRect().top+window.scrollY-(document.getElementById("appHeader").offsetHeight+72); window.scrollTo(0, Math.max(0,y2));
+    } else if(keep!=null) window.scrollTo(0, keep);
+    updateMonthLabel();
+  },0);
+  return wrap;
+}
+function updateMonthLabel(){
+  var lbl=document.getElementById("monthLabel"); if(!lbl) return;
+  var seps=document.querySelectorAll("#monthBody [data-sep]");
+  var limit=(document.getElementById("appHeader")||{offsetHeight:110}).offsetHeight+90, current=seps.length?seps[0].getAttribute("data-sep"):null;
+  for(var i=0;i<seps.length;i++){ if(seps[i].getBoundingClientRect().top<=limit) current=seps[i].getAttribute("data-sep"); else break; }
+  if(current){ var p=current.split("-"); lbl.textContent=p[0]+"年 "+p[1]+"月"; S._monthCurrent=current; }
+}
+function jumpMonth(dir){
+  var seps=[].slice.call(document.querySelectorAll("#monthBody [data-sep]")).map(function(n){return n.getAttribute("data-sep");});
+  var i=seps.indexOf(S._monthCurrent||seps[0]), n=i+dir;
+  if(n<0||n>=seps.length) return;
+  var node=document.querySelector('#monthBody [data-sep="'+seps[n]+'"]');
+  var y=node.getBoundingClientRect().top+window.scrollY-(document.getElementById("appHeader").offsetHeight+72);
+  window.scrollTo(0, Math.max(0,y));
+  setTimeout(updateMonthLabel, 50);
+}
+function monthDayCell(s, sepMonth){
+  var d=pd(s), w=d.getDay(), x=DAY[s], isToday=s===todayStr();
+  var other = sepMonth!=null && d.getMonth()!==sepMonth;
+  var inCal = s>=CAL_START && s<=CAL_END;
+  var bg="#fff", border=isToday?"2px solid #14b8a6":"1px solid #e2e5ee";
+  if(x && x.work) bg=deptColor(x.dept).bg;
+  else if(x) bg=ST.offBg;
+  var cell=el("div",{style:"position:relative;background:"+bg+";border:"+border+";border-radius:8px;padding:5px 3px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;"+(inCal?"":"opacity:.45;"),
+    onclick:function(){ openDayDetail(s); }});
+  var numColor = isToday ? "#fff" : (HOLI[s]||w===0 ? ST.hol : (w===6 ? ST.sat : "#4b5563"));
+  cell.appendChild(el("div",{style:"font-size:"+(other?"11px":"12px")+";font-weight:700;text-align:center;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin:0 auto 2px;padding:0 4px;color:"+numColor+";"+(isToday?"background:#0f766e;":"")},[other?(d.getMonth()+1)+"/"+d.getDate():String(d.getDate())]));
+  if(x && !x.work) cell.appendChild(el("div",{style:"position:absolute;top:3px;right:3px;font-size:9px;font-weight:800;color:#fff;background:"+ST.offInk+";border-radius:3px;padding:0 3px;line-height:14px;"},["休"]));
+  var small="font-size:9px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+  if(x && x.work){
+    var c=deptColor(x.dept);
+    cell.appendChild(el("div",{style:small+"font-weight:700;color:"+c.ink+";white-space:normal;word-break:break-all;"},[x.dept?SHORT[x.dept]:"実習"]));
+    if(x.site && x.site.tag) cell.appendChild(el("div",{style:small+"font-weight:700;background:#0f766e;color:#fff;border-radius:3px;padding:0 3px;align-self:flex-start;max-width:100%;"},[x.site.tag+(x.site.stay==="yes"?"・泊":"")]));
+    else if(x.site && x.site.stay==="yes") cell.appendChild(el("div",{style:small+"font-weight:700;border:1px solid #0f766e;color:#0f766e;border-radius:3px;padding:0 3px;align-self:flex-start;"},["泊"]));
+    if(x.sdd) cell.appendChild(el("div",{style:small+"font-weight:700;background:"+ST.sdd+";color:#fff;border-radius:3px;padding:0 3px;align-self:flex-start;"},["SDD"]));
+  } else if(x){
+    var t = x.statusChanged==="off" ? "休み" : HOLI[s] ? HOLI[s] : (!x.seg.dept && !x.weekend ? (BRK_SHORT[x.seg.name]||"休み") : "");
+    if(t) cell.appendChild(el("div",{style:small+"font-weight:700;color:"+(HOLI[s]&&x.statusChanged!=="off"?ST.hol:"#6b7280")+";white-space:normal;"},[t]));
+  }
+  eventsOn(s).forEach(function(e){
+    cell.appendChild(el("div",{style:"background:"+e.color+"25;border-left:3px solid "+e.color+";border-radius:0 3px 3px 0;padding:1px 3px;"},[
+      el("div",{style:small+"color:#1f2937;font-weight:600;"},[(e.startTime?e.startTime+" ":"")+e.title])
+    ]));
+  });
+  return cell;
+}
+function goToday(){
+  S.currentWeek=mondayOf(todayStr()<FIRST?FIRST:todayStr());
+  if(S.view==="month"){ S._monthScrollTo="today"; S._needsBgRefresh=true; }
+  else if(S.view==="list"){ S.view="month"; S._monthScrollTo="today"; }
+  else S._needsBgRefresh=true;
+  render();
+}
+
+// ── 実習一覧ビュー ──
+function viewList(){
+  var wrap=el("div",{style:"display:flex;flex-direction:column;gap:8px;"});
+  var total=DEPT_SEGS.reduce(function(a,s){return a+segDays(s);},0);
+  var t=todayStr(), now=DEPT_SEGS.filter(function(s){return s.start<=t && t<=addDays(s.end,2);})[0], next=DEPT_SEGS.filter(function(s){return s.start>t;})[0];
+  var sum=el("div",{style:ST.card+"display:flex;flex-direction:column;gap:4px;"},[
+    el("div",{style:"font-size:13px;color:#6b7280;"},["実習日数 合計 ",el("b",{style:"font-size:18px;color:#1f2937;"},[String(total)])," 日（20診療科 × 2週間）"]),
+    now?el("div",{style:"font-size:14px;"},["いま：",el("b",{},[NAMES[now.dept]]),"（〜"+mdw(now.end)+"）"]):null,
+    next?el("div",{style:"font-size:14px;"},[(now?"次":"最初")+"：",el("b",{},[NAMES[next.dept]]),"（"+mdw(next.start)+"〜）"]):null
+  ]);
+  wrap.appendChild(sum);
+  SEGS.forEach(function(s){
+    if(!s.dept){
+      wrap.appendChild(el("div",{style:"background:"+ST.offBg+";border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;color:#6b7280;font-size:13px;"},[
+        el("span",{style:"font-size:10px;font-weight:800;color:#fff;background:"+ST.offInk+";border-radius:3px;padding:0 4px;"},["休"]),
+        el("span",{style:"font-variant-numeric:tabular-nums;"},[mmdd(s.start)+"〜"+mmdd(s.end)]), s.name ]));
+      return;
+    }
+    var c=deptColor(s.dept), rs=segRules(s);
+    var isNow = s.start<=t && t<=addDays(s.end,2);
+    wrap.appendChild(el("div",{style:"background:#fff;border:"+(isNow?"2px solid #14b8a6":"1px solid #e2e5ee")+";border-radius:12px;padding:10px 12px;display:flex;gap:10px;cursor:pointer;",onclick:function(){ openDayDetail(s.start); }},[
+      el("div",{style:"width:8px;border-radius:4px;background:"+c.bar+";flex-shrink:0;"}),
+      el("div",{style:"flex:1;min-width:0;"},[
+        el("div",{style:"display:flex;justify-content:space-between;gap:8px;align-items:baseline;"},[
+          el("div",{style:"font-size:15px;font-weight:700;color:#1f2937;"},[NAMES[s.dept], s.part?el("span",{style:"font-size:11px;color:#6b7280;font-weight:500;margin-left:6px;"},[s.part===1?"前半":"後半"]):null]),
+          el("div",{style:"font-size:12px;color:#6b7280;white-space:nowrap;"},[segDays(s)+"日"])
+        ]),
+        el("div",{style:"font-size:12px;color:#6b7280;"},[mdw(s.start)+" 〜 "+mdw(s.end)]),
+        rs.length?el("div",{style:"display:flex;flex-direction:column;gap:2px;margin-top:4px;"},rs.map(function(r){
+          return el("div",{style:"font-size:12px;color:#0f766e;font-weight:600;"},["📍 "+ruleWhen(r)+"　"+ruleText(r)]);
+        })):null
+      ])
+    ]));
+  });
+  wrap.appendChild(el("div",{style:"font-size:11px;color:#9ca3af;line-height:1.7;padding:8px 4px;"},[
+    "出典：「2027年1月～M5スケジュール確定版」の G2 列。学外の実習先は 2026/12/3 時点で決まっていた分を最初から入れてあります。",
+    el("br"),"1/4〜1/8 は元の表で年末年始の休みと一体の空欄。11月下旬からの CC-2 は群ごとの割り振りのため未掲載。"
+  ]));
+  return wrap;
+}
+
+/* ===== モーダル ===== */
+function closeModal(){ S.modal=null; render(); }
+function modalShell(title, bodyNodes){
+  var prev=document.getElementById("modalOverlay");
+  var keepTop=(prev && prev.getAttribute("data-title")===title) ? prev.scrollTop : 0;
+  var overlay=el("div",{id:"modalOverlay","data-title":title,style:"position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto;z-index:1000;",
+    onclick:function(e){ if(e.target===overlay) closeModal(); }});
+  var box=el("div",{style:"background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,0.2);"});
+  box.appendChild(el("div",{style:"display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;"},[
+    el("div",{style:"font-size:18px;font-weight:700;color:"+ST.accent+";"},[title]),
+    el("button",{style:"background:none;border:none;font-size:22px;color:#9ca3af;cursor:pointer;",onclick:closeModal,"aria-label":"閉じる"},["×"])
+  ]));
+  bodyNodes.forEach(function(n){ if(n) box.appendChild(n); });
+  overlay.appendChild(box);
+  if(keepTop>0) setTimeout(function(){ overlay.scrollTop=keepTop; },0);
+  return overlay;
+}
+function field(labelText, inputNode){ return el("div",{},[el("label",{style:ST.label},[labelText]), inputNode]); }
+function timeSelect(value, onChange){
+  var parts=(value||"00:00").split(":"), h=parts[0], m=parts[1];
+  var mins=[]; for(var i=0;i<12;i++) mins.push(pad(i*5));
+  var curMin=mins.indexOf(m)>=0?m:pad(Math.round(parseInt(m,10)/5)*5%60);
+  var selStyle="flex:1;min-width:0;background:#f5f6fa;border:1px solid #d8dcec;border-radius:8px;color:#1f2937;padding:8px 6px;font-size:16px;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:center;";
+  var hSel=el("select",{style:selStyle}), mSel=el("select",{style:selStyle});
+  for(var hh=0;hh<24;hh++){ var o=el("option",{value:pad(hh)},[pad(hh)]); if(pad(hh)===h)o.selected=true; hSel.appendChild(o); }
+  mins.forEach(function(mm){ var o=el("option",{value:mm},[mm]); if(mm===curMin)o.selected=true; mSel.appendChild(o); });
+  function fire(){ onChange(hSel.value+":"+mSel.value); }
+  hSel.addEventListener("change", fire); mSel.addEventListener("change", fire);
+  return el("div",{style:"display:flex;align-items:center;gap:4px;"},[hSel, el("span",{style:"font-weight:700;color:#6b7280;"},[":"]), mSel]);
+}
+// 2回押しで確定する削除ボタン（ダイアログを使わない）
+function deleteButton(label, onConfirm){
+  var b=el("button",{style:ST.ghostBtn+"width:100%;justify-content:center;margin-top:8px;color:#ef4444;border-color:#fecaca;"},[label]);
+  b.addEventListener("click", function(){
+    if(b.getAttribute("data-armed")!=="1"){ b.setAttribute("data-armed","1"); b.textContent="もう一度押すと削除します"; b.style.background="#fef2f2"; return; }
+    onConfirm();
+  });
+  return b;
+}
+function toast(msg){
+  var t=el("div",{style:"position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2937;color:#fff;font-size:14px;padding:10px 16px;border-radius:10px;z-index:2000;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25);"},[msg]);
+  document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2600);
+}
+
+// ── 日別詳細モーダル ──
+function openDayDetail(date){
+  var d=pd(date), x=DAY[date];
+  var title=(d.getMonth()+1)+"月"+d.getDate()+"日（"+dowJP(date)+"）"+(HOLI[date]&&HOLI[date]!=="年末年始"?" "+HOLI[date]:"");
+  var body=[];
+  body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin-bottom:6px;"},["実習"]));
+  body.push(practiceBlock(date,true));
+  if(x){
+    var info=el("div",{style:"font-size:12px;color:#6b7280;margin:6px 0 0;line-height:1.7;"});
+    if(x.work && x.seg.dept && !x.deptChanged) info.appendChild(el("div",{},["期間："+mdw(x.seg.start)+"〜"+mdw(x.seg.end)+"（"+segDays(x.seg)+"日）"]));
+    if(x.work && (!x.site || !x.site.name)) info.appendChild(el("div",{},["実習先：未定"]));
+    if(!x.seg.dept && !x.weekend && x.statusChanged!=="off") info.appendChild(el("div",{},[x.seg.name+"："+mdw(x.seg.start)+"〜"+mdw(x.seg.end)]));
+    if(info.childNodes.length) body.push(info);
+    if(x.rules.length){
+      var rl=el("div",{style:"display:flex;flex-direction:column;gap:6px;margin-top:10px;"});
+      x.rules.forEach(function(r){
+        rl.appendChild(el("div",{style:"display:flex;align-items:center;gap:10px;background:#f0fdfa;border:1px solid #ccfbf1;border-radius:10px;padding:8px 12px;cursor:pointer;",onclick:function(){ openRuleEdit(r, date); }},[
+          el("div",{style:"flex:1;min-width:0;"},[
+            el("div",{style:"font-size:11px;color:#6b7280;"},[ruleWhen(r)]),
+            el("div",{style:"font-size:14px;font-weight:600;color:#134e4a;"},[ruleText(r)||"（内容なし）"]),
+            r.memo?el("div",{style:"font-size:12px;color:#6b7280;"},[r.memo]):null
+          ]),
+          el("span",{style:"color:#9ca3af;font-size:16px;"},["✎"])
+        ]));
+      });
+      body.push(rl);
+    }
+    body.push(el("button",{style:ST.ghostBtn+"width:100%;justify-content:center;margin-top:10px;",onclick:function(){ openRuleEdit(null, date); }},["＋ 実習先・診療科・休みを変更"]));
+  }
+  body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin:18px 0 6px;"},["自分の予定"]));
+  var evs=eventsOn(date);
+  if(!evs.length) body.push(el("div",{style:"color:#9ca3af;text-align:center;padding:10px 0;font-size:13px;"},["予定はありません"]));
+  var list=el("div",{style:"display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"});
+  evs.forEach(function(e){
+    list.appendChild(el("div",{style:"display:flex;align-items:center;gap:10px;background:#f5f6fa;border:1px solid #e2e5ee;border-radius:10px;padding:10px 12px;cursor:pointer;",onclick:function(){ openEventEdit(e); }},[
+      el("div",{style:"width:8px;height:32px;border-radius:4px;background:"+e.color+";flex-shrink:0;"}),
+      el("div",{style:"flex:1;min-width:0;"},[
+        el("div",{style:"font-size:14px;font-weight:600;color:#1f2937;"},[e.title]),
+        el("div",{style:"font-size:12px;color:"+e.color+";"},[(e.startTime?e.startTime+(e.endTime?"〜"+e.endTime:"")+" · ":"")+e.category]),
+        e.memo?el("div",{style:"font-size:12px;color:#6b7280;white-space:pre-wrap;"},[e.memo]):null
+      ]),
+      el("span",{style:"color:#9ca3af;font-size:16px;"},["✎"])
+    ]));
+  });
+  body.push(list);
+  body.push(el("button",{style:ST.addBtn+"width:100%;justify-content:center;",onclick:function(){ openEventEdit(null, date); }},["+ 予定を追加"]));
+  S.modal=modalShell(title, body); render();
+}
+
+// ── 予定の追加・編集 ──
+function openEventEdit(event, presetDate){
+  var isNew=!event;
+  var v=event?Object.assign({},event):{ id:null, date:presetDate||todayStr(), title:"", category:"その他", color:CATS["その他"], hasTime:false, startTime:"09:00", endTime:"10:00", memo:"" };
+  if(event) v.hasTime=!!event.startTime;
+  function build(){
+    var body=[];
+    body.push(field("タイトル", el("input",{value:v.title,style:ST.input,placeholder:"例: レポート提出、カンファ発表",oninput:function(e){ v.title=e.target.value; }})));
+    body.push(field(v._range?"開始日":"日付", el("input",{type:"date",value:v.date,style:ST.input,onchange:function(e){ v.date=e.target.value; if(v._range) build(); }})));
+    if(isNew){
+      var rw=el("label",{style:"display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;"},[
+        el("input",{type:"checkbox",onchange:function(e){ v._range=e.target.checked; if(v._range&&!v._endDate) v._endDate=v.date; build(); }}),
+        el("span",{style:"font-size:13px;color:#1f2937;"},["何日か続く予定（期間でまとめて登録）"])]);
+      if(v._range) rw.querySelector("input").checked=true;
+      body.push(rw);
+      if(v._range){
+        body.push(field("終了日", el("input",{type:"date",value:v._endDate||v.date,style:ST.input,onchange:function(e){ v._endDate=e.target.value; build(); }})));
+        var n=daySpan(v.date, v._endDate||v.date);
+        body.push(el("div",{style:"font-size:11px;color:"+(n>0?"#059669":"#ef4444")+";margin:-6px 0 12px;"},[n>0?("この期間の "+n+" 日分をまとめて登録します"):"終了日は開始日と同じか、それ以降にしてください"]));
+      }
+    }
+    var tw=el("label",{style:"display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;"},[
+      el("input",{type:"checkbox",onchange:function(e){ v.hasTime=e.target.checked; build(); }}),
+      el("span",{style:"font-size:13px;color:#1f2937;"},["時間を指定する"])]);
+    if(v.hasTime) tw.querySelector("input").checked=true;
+    body.push(tw);
+    if(v.hasTime){
+      body.push(el("div",{style:"display:flex;gap:10px;"},[
+        el("div",{style:"flex:1;min-width:0;"},[el("label",{style:ST.label},["開始"]), el("div",{style:"margin-top:4px;margin-bottom:12px;"},[timeSelect(v.startTime||"09:00",function(val){v.startTime=val;})])]),
+        el("div",{style:"flex:1;min-width:0;"},[el("label",{style:ST.label},["終了"]), el("div",{style:"margin-top:4px;margin-bottom:12px;"},[timeSelect(v.endTime||"10:00",function(val){v.endTime=val;})])])
+      ]));
+    }
+    var cat=el("select",{style:ST.input,onchange:function(e){ v.category=e.target.value; v.color=CATS[v.category]; }});
+    Object.keys(CATS).forEach(function(c){ var o=el("option",{value:c},[c]); if(v.category===c)o.selected=true; cat.appendChild(o); });
+    body.push(field("カテゴリ", cat));
+    body.push(field("メモ（任意）", el("textarea",{style:ST.input+"min-height:70px;resize:vertical;",placeholder:"場所・持ち物など",oninput:function(e){ v.memo=e.target.value; }},[v.memo||""])));
+    var err=el("div",{style:"font-size:12px;color:#ef4444;margin:-4px 0 8px;display:none;"});
+    body.push(err);
+    body.push(el("button",{style:ST.addBtn+"width:100%;justify-content:center;",onclick:function(){
+      function fail(t){ err.textContent=t; err.style.display="block"; }
+      if(!v.title.trim()) return fail("タイトルを入力してください");
+      if(!isDate(v.date)) return fail("日付を入れてください");
+      if(v.hasTime && v.endTime<v.startTime) return fail("終了は開始より後の時刻にしてください");
+      var rec={ title:v.title.trim().slice(0,100), category:v.category, color:CATS[v.category]||CATS["その他"],
+        startTime:v.hasTime?v.startTime:"", endTime:v.hasTime?v.endTime:"", memo:(v.memo||"").trim().slice(0,1000) };
+      if(isNew && v._range){
+        var span=daySpan(v.date, v._endDate||v.date);
+        if(span<=0) return fail("終了日は開始日と同じか、それ以降にしてください");
+        for(var i=0;i<span;i++) S.data.events.push(Object.assign({id:newId()+i, date:addDays(v.date,i)}, rec));
+        saveAndRefresh(); S.modal=null; render(); toast(span+"日分を登録しました");
+        return;
+      }
+      if(isNew) S.data.events.push(Object.assign({id:newId(), date:v.date}, rec));
+      else S.data.events=S.data.events.map(function(x){ return x.id===v.id?Object.assign({id:v.id, date:v.date}, rec):x; });
+      saveAndRefresh(); openDayDetail(v.date);
+    }},[isNew?"追加する":"保存する"]));
+    if(!isNew) body.push(deleteButton("この予定を削除", function(){ S.data.events=S.data.events.filter(function(x){return x.id!==v.id;}); saveAndRefresh(); openDayDetail(v.date); }));
+    S.modal=modalShell(isNew?"予定を追加":"予定を編集", body); render();
+  }
+  build();
+}
+function daySpan(a,b){ if(!isDate(a)||!isDate(b)) return 0; var n=Math.round((pd(b)-pd(a))/86400000); return n<0?0:n+1; }
+
+// ── 実習の変更（実習先・診療科・休み）の追加・編集 ──
+function openRuleEdit(rule, date){
+  var isNew=!rule;
+  var x=DAY[date];
+  var v=rule?JSON.parse(JSON.stringify(rule)):{ id:null, from:date, to:date, dows:[1,2,3,4,5], site:"", tag:"", stay:"", status:"", dept:"", memo:"" };
+  if(!isNew && (!v.dows || !v.dows.length)) v.dows=[0,1,2,3,4,5,6];
+  function build(){
+    var body=[];
+    body.push(el("div",{style:"display:flex;gap:10px;"},[
+      el("div",{style:"flex:1;min-width:0;"},[field("いつから", el("input",{type:"date",min:FIRST,max:LAST,value:v.from,style:ST.input,onchange:function(e){ v.from=e.target.value; }}))]),
+      el("div",{style:"flex:1;min-width:0;"},[field("いつまで", el("input",{type:"date",min:FIRST,max:LAST,value:v.to,style:ST.input,onchange:function(e){ v.to=e.target.value; }}))])
+    ]));
+    if(x){
+      var q=el("div",{style:"display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 12px;font-size:12px;color:#6b7280;"},["範囲："]);
+      var qs="background:#f0fdfa;border:1px solid #99f6e4;color:#0f766e;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;";
+      q.appendChild(el("button",{style:qs,onclick:function(){ v.from=date; v.to=date; build(); }},["この日"]));
+      q.appendChild(el("button",{style:qs,onclick:function(){ v.from=x.mon; v.to=addDays(x.mon,4); build(); }},["この週"]));
+      if(x.seg.dept) q.appendChild(el("button",{style:qs,onclick:function(){ v.from=x.seg.start; v.to=x.seg.end; build(); }},["この診療科の期間"]));
+      body.push(q);
+    }
+    var dw=el("div",{style:"display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 12px;"});
+    [1,2,3,4,5,6,0].forEach(function(n){
+      var on=v.dows.indexOf(n)>=0;
+      dw.appendChild(el("button",{style:"width:40px;height:36px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid "+(on?"#0f766e":"#d8dcec")+";background:"+(on?"#0f766e":"#fff")+";color:"+(on?"#fff":(n===0?ST.hol:n===6?ST.sat:"#1f2937"))+";",
+        onclick:function(){ if(on) v.dows=v.dows.filter(function(k){return k!==n;}); else v.dows.push(n); build(); }},[WD[n]]));
+    });
+    body.push(field("曜日", dw));
+    body.push(el("div",{style:"display:flex;gap:10px;"},[
+      el("div",{style:"flex:2;min-width:0;"},[field("実習先", el("input",{value:v.site,style:ST.input,maxlength:"60",placeholder:"例: 東部医療センター",oninput:function(e){ v.site=e.target.value; }}))]),
+      el("div",{style:"flex:1;min-width:0;"},[field("略称（4字）", el("input",{value:v.tag,style:ST.input,maxlength:"4",placeholder:"東部",oninput:function(e){ v.tag=e.target.value; }}))])
+    ]));
+    function sel(opts, cur, onch){ var s=el("select",{style:ST.input,onchange:function(e){ onch(e.target.value); }}); opts.forEach(function(o){ var op=el("option",{value:o[0]},[o[1]]); if(o[0]===cur) op.selected=true; s.appendChild(op); }); return s; }
+    body.push(el("div",{style:"display:flex;gap:10px;"},[
+      el("div",{style:"flex:1;min-width:0;"},[field("宿泊", sel([["","変更しない"],["yes","あり"],["no","なし"]], v.stay, function(val){ v.stay=val; }))]),
+      el("div",{style:"flex:1;min-width:0;"},[field("この期間を", sel([["","変更しない"],["off","休みにする"],["work","実習日にする"]], v.status, function(val){ v.status=val; }))])
+    ]));
+    body.push(field("診療科", sel([["","変更しない"]].concat(DEPT_KEYS.map(function(k){return [k,NAMES[k]];})), v.dept, function(val){ v.dept=val; })));
+    body.push(field("メモ（任意）", el("input",{value:v.memo,style:ST.input,maxlength:"300",placeholder:"集合場所・連絡先など",oninput:function(e){ v.memo=e.target.value; }})));
+    var err=el("div",{style:"font-size:12px;color:#ef4444;margin:-4px 0 8px;display:none;"});
+    body.push(err);
+    body.push(el("button",{style:ST.addBtn+"width:100%;justify-content:center;",onclick:function(){
+      function fail(t){ err.textContent=t; err.style.display="block"; }
+      if(!isDate(v.from)||!isDate(v.to)) return fail("日付を入れてください");
+      if(v.to<v.from) return fail("「いつまで」は「いつから」と同じ日か後にしてください");
+      if(!v.dows.length) return fail("曜日を1つ以上選んでください");
+      if(!v.site.trim() && !v.stay && !v.status && !v.dept && !v.memo.trim()) return fail("実習先・宿泊・診療科・休みのどれかを入れてください");
+      var rec={ id:v.id||newId(), from:v.from, to:v.to, dows:v.dows.length===7?[]:v.dows.slice().sort(), site:v.site.trim(), tag:(v.tag.trim()||v.site.trim().slice(0,2)),
+        stay:v.stay, status:v.status, dept:v.dept, memo:v.memo.trim() };
+      if(isNew) S.data.rules.push(rec); else S.data.rules=S.data.rules.map(function(r){ return r.id===rec.id?rec:r; });
+      saveAndRefresh(); openDayDetail(date);
+    }},[isNew?"追加する":"保存する"]));
+    if(!isNew) body.push(deleteButton("この変更を削除", function(){ S.data.rules=S.data.rules.filter(function(r){return r.id!==v.id;}); saveAndRefresh(); openDayDetail(date); }));
+    S.modal=modalShell(isNew?"実習の変更を追加":"実習の変更を編集", body); render();
+  }
+  build();
+}
+
+// ── 設定（バックアップ） ──
+function openSettings(){
+  var body=[];
+  body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin-bottom:8px;"},["データ管理"]));
+  if(S.data.lastBackup){
+    var lb=new Date(S.data.lastBackup), days=Math.floor((Date.now()-lb.getTime())/86400000), over=backupOverdue();
+    body.push(el("div",{style:"font-size:12px;font-weight:600;color:"+(over?"#ef4444":"#059669")+";margin-bottom:8px;"},["最終バックアップ: "+(lb.getMonth()+1)+"/"+lb.getDate()+"（"+days+"日前）"+(over?" ⚠ そろそろ書き出しましょう":"")]));
+  } else body.push(el("div",{style:"font-size:12px;font-weight:600;color:"+(backupOverdue()?"#ef4444":"#6b7280")+";margin-bottom:8px;"},["まだ一度もバックアップしていません"]));
+  body.push(el("button",{style:ST.addBtn+"width:100%;justify-content:center;margin-bottom:8px;",onclick:function(){ exportData(); closeModal(); }},["⬇ バックアップを書き出す"]));
+  var lbl=el("label",{style:ST.ghostBtn+"cursor:pointer;width:100%;display:flex;justify-content:center;box-sizing:border-box;margin-bottom:8px;"},["⬆ バックアップから復元"]);
+  lbl.appendChild(el("input",{type:"file",accept:"application/json,.json",style:"display:none;",onchange:function(e){ if(e.target.files[0]){ loadBackup(e.target.files[0]); e.target.value=""; } }}));
+  body.push(lbl);
+  body.push(el("div",{style:"font-size:11px;color:#9ca3af;margin:4px 0 12px;line-height:1.6;"},["「書き出す」でデータをファイルに保存できます。iCloud Drive（ファイルアプリ）に保存すれば、機種変更や万一のときも復元できます。"]));
+  body.push(el("div",{style:"font-size:12px;color:#6b7280;margin:4px 0 8px;"},["予定 "+S.data.events.length+"件・実習の変更 "+S.data.rules.length+"件"]));
+  var missing=DEF_RULES.filter(function(d){ return !S.data.rules.some(function(r){return r.id===d.id;}); });
+  if(missing.length) body.push(el("button",{style:ST.ghostBtn+"width:100%;justify-content:center;margin-bottom:8px;",onclick:function(){ missing.forEach(function(d){ S.data.rules.push(JSON.parse(JSON.stringify(d))); }); saveAndRefresh(); closeModal(); toast("初期の実習先を"+missing.length+"件入れ直しました"); }},["削除した初期の実習先を入れ直す（"+missing.length+"件）"]));
+  body.push(el("div",{style:"border-top:1px solid #e2e5ee;padding-top:16px;margin-top:12px;"},[
+    deleteButton("すべてのデータをリセット", function(){ S.data=JSON.parse(JSON.stringify(initialData)); saveAndRefresh(); closeModal(); toast("初期状態に戻しました"); })
+  ]));
+  body.push(el("div",{style:"font-size:11px;color:#9ca3af;margin-top:12px;"},["入力した内容はこの端末に自動保存されます。"]));
+  S.modal=modalShell("設定", body); render();
+}
+function exportData(){
+  S.data.lastBackup=new Date().toISOString(); save();
+  var json=JSON.stringify(Object.assign({app:"g2-practice", exportedAt:new Date().toISOString()}, S.data), null, 2);
+  var blob=new Blob([json],{type:"application/json"}), url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download="G2実習バックアップ_"+todayStr()+".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  S._needsBgRefresh=true;
+}
+function loadBackup(file){
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var raw=JSON.parse(e.target.result);
+      if(!raw||!Array.isArray(raw.events)||!Array.isArray(raw.rules)){ toast("このファイルは読み込めませんでした（形式が違います）"); return; }
+      var d=cleanData(raw), when=raw.exportedAt?new Date(raw.exportedAt).toLocaleString("ja-JP"):"不明";
+      var body=[
+        el("div",{style:"font-size:13px;line-height:1.8;color:#1f2937;margin-bottom:12px;"},[
+          el("b",{},["読み込むファイル"]),el("br"),"書き出し日時: "+when,el("br"),"予定 "+d.events.length+"件・実習の変更 "+d.rules.length+"件",el("br"),el("br"),
+          el("b",{},["今のデータ"]),el("br"),"予定 "+S.data.events.length+"件・実習の変更 "+S.data.rules.length+"件"]),
+        d.events.length<S.data.events.length?el("div",{style:"font-size:12px;color:#d97706;margin-bottom:12px;"},["⚠ 読み込むファイルの方が予定が少ないです。古いファイルではありませんか？"]):null,
+        el("button",{style:ST.addBtn+"width:100%;justify-content:center;",onclick:function(){ S.data=d; saveAndRefresh(); closeModal(); toast("読み込みが完了しました"); }},["この内容で置き換える"]),
+        el("button",{style:ST.ghostBtn+"width:100%;justify-content:center;margin-top:8px;",onclick:closeModal},["やめる"])
+      ];
+      S.modal=modalShell("バックアップから復元", body); render();
+    }catch(err){ toast("ファイルの読み込みに失敗しました"); }
+  };
+  reader.readAsText(file);
+}
+
+
+
+// ── 起動 ──
+function boot(){
+  S.data=load();
+  compute();
+  S._monthScrollTo="today";
+  render();
+  registerSW();
+  
+}
+function registerSW(){
+  if(!("serviceWorker" in navigator)) return;
+  if(location.protocol!=="https:" && location.hostname!=="localhost") return;
+  if(/claude|anthropic/.test(location.hostname)) return;
+  try{ navigator.serviceWorker.register("./sw.js").catch(function(){}); }catch(e){}
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+
+</script>
+</body>
+</html>
