@@ -254,22 +254,65 @@ function weekOf(date){
   if(x.seg.weeks.length===1) return x.seg.part||1;
   return x.mon===x.seg.weeks[0].mon ? 1 : 2;
 }
-function hospCore(s){ return String(s||"").replace(/[\s（）()・]/g,"").replace(/医療センター|総合病院|市民病院|厚生病院|更生病院|記念病院|病院/g,""); }
-function hospMatch(h, site){ var a=hospCore(h), b=hospCore(site); return a.length>=2 && b.length>=2 && (a.indexOf(b)>=0 || b.indexOf(a)>=0); }
+// 病院名のゆれ（略称・呼び方の違い）をそろえる
+var HOSP_CANON=[
+  ["学内",["学内","名市大","市大","大学","本院","桜山"]],
+  ["豊田厚生病院",["豊田厚生","豊厚","とよこう"]],
+  ["刈谷豊田総合病院",["刈谷豊田","刈総","刈谷総合","かりそう","刈谷"]],
+  ["トヨタ記念病院",["トヨタ記念","トヨ記"]],
+  ["公立陶生病院",["陶生","とうせい"]],
+  ["八事日赤",["八事","日赤","名二","第二赤十字","名古屋第二"]],
+  ["西部医療センター",["西部"]],
+  ["東部医療センター",["東部"]],
+  ["豊川市民病院",["豊川"]],
+  ["安城厚生病院",["安城"]],
+  ["みらい光生病院",["みらい"]],
+  ["みどり市民病院",["みどり","緑市民"]],
+  ["愛知県がんセンター",["がんセンター","がんセ"]],
+  ["名古屋記念病院",["名古屋記念","名記"]],
+  ["海南病院",["海南"]],
+  ["春日井市民病院",["春日井"]],
+  ["とよきね",["とよきね"]],
+  ["リハビリテーション病院",["リハビリテーション病院","リハ病院"]],
+  ["保健所・保健センター",["保健所","保健センター"]]
+];
+// 実習先の選択肢（一覧の順）と、カレンダーに出す略称
+var HOSP_LIST=["学内","西部医療センター","東部医療センター","刈谷豊田総合病院","豊川市民病院","安城厚生病院","豊田厚生病院","トヨタ記念病院","公立陶生病院","八事日赤","海南病院","名古屋記念病院","みらい光生病院","みどり市民病院","春日井市民病院","愛知県がんセンター","リハビリテーション病院","保健所・保健センター"];
+var HOSP_TAG={"学内":"学内","西部医療センター":"西部","東部医療センター":"東部","刈谷豊田総合病院":"刈総","豊川市民病院":"豊川","安城厚生病院":"安城","豊田厚生病院":"豊厚","トヨタ記念病院":"トヨタ","公立陶生病院":"陶生","八事日赤":"日赤","海南病院":"海南","名古屋記念病院":"名記","みらい光生病院":"みらい","みどり市民病院":"みどり","春日井市民病院":"春日井","愛知県がんセンター":"がんセ","リハビリテーション病院":"リハ","保健所・保健センター":"保健"};
+function hospNorm(s){ s=String(s||""); try{ s=s.normalize("NFKC"); }catch(e){} return s.replace(/[\s()（）・]/g,""); }
+function hospCanon(s){
+  var n=hospNorm(s); if(!n) return "";
+  if(/附属病院/.test(n)) return "附属病院実習";   // 名市大の「附属病院実習」は学外（みらい光生など）の意味
+  for(var i=0;i<HOSP_CANON.length;i++){ var al=HOSP_CANON[i][1]; for(var j=0;j<al.length;j++){ if(n.indexOf(hospNorm(al[j]))>=0) return HOSP_CANON[i][0]; } }
+  return n.replace(/医療センター|総合病院|市民病院|厚生病院|記念病院|病院$/g,"");
+}
+function hospMatch(h, site, tag){
+  var a=hospCanon(h); if(!a) return false;
+  return [site, tag].some(function(s){ var b=hospCanon(s); return b && b.length>=2 && a===b; });
+}
+// 去年の記録で、この名前に当たる件数（入力欄のヒント用）
+function hospHits(name, tag, k){
+  if(!INFO || (!name && !tag)) return null;
+  var es=INFO.entries.filter(function(e){ return (!k || e.k===k) && hospMatch(e.h, name, tag); });
+  return { n:es.length, canon:hospCanon(name)||hospCanon(tag) };
+}
 function modeOf(arr){
   var c={}, n=0; arr.forEach(function(v){ if(v){ c[v]=(c[v]||0)+1; n++; } });
   var best=null; Object.keys(c).forEach(function(k){ if(best===null || c[k]>c[best]) best=k; });
   return best ? {v:best, n:c[best], of:n} : null;
 }
-function lastYear(date){
+function lastYear(date, choose){
   var x=DAY[date]; if(!INFO||!x||!x.work||!x.dept) return null;
   var wk=weekOf(date), dow=pd(date).getDay();
   var same=INFO.entries.filter(function(e){ return e.k===x.dept && e.dow===dow && (!wk || !e.wk || e.wk===wk); });
-  var site=x.site && x.site.name, pick, scope;
-  if(site){ pick=same.filter(function(e){ return hospMatch(e.h, site); }); scope=site; if(!pick.length){ pick=same; scope=""; } }
-  else { pick=same.filter(function(e){ return e.h==="学内"; }); scope="学内"; if(!pick.length){ pick=same; scope=""; } }
+  var site=x.site && (x.site.name||x.site.tag), tag=x.site && x.site.tag, pick, scope;
+  var hosps={}; same.forEach(function(e){ var c=hospCanon(e.h)||e.h; hosps[c]=(hosps[c]||0)+1; });
+  if(choose==="すべて"){ pick=same; scope="すべて"; }
+  else if(choose){ pick=same.filter(function(e){ return (hospCanon(e.h)||e.h)===choose; }); scope=choose; }
+  else if(site){ pick=same.filter(function(e){ return hospMatch(e.h, site, tag); }); scope=hospCanon(site)||site; if(!pick.length){ pick=same; scope=""; } }
+  else { pick=same.filter(function(e){ return hospCanon(e.h)==="学内"; }); scope="学内"; if(!pick.length){ pick=same; scope=""; } }
   pick=pick.slice().sort(function(a,b){ return a.d<b.d?1:-1; });
-  return { wk:wk, dow:dow, list:pick, scope:scope, site:site, total:same.length,
+  return { wk:wk, dow:dow, list:pick, scope:scope, site:site, total:same.length, hosps:hosps, chosen:choose||"",
     meet:modeOf(pick.map(function(e){return e.meet;})), end:modeOf(pick.map(function(e){return e.pmE||e.amE;})) };
 }
 function lySummary(ly, short){
@@ -301,17 +344,29 @@ function lastYearCard(date){
     wrap.appendChild(el("div",{style:"font-size:12px;color:#9ca3af;line-height:1.6;"},["⚙ の「去年の記録を読み込む」から記録ファイルを入れると、ここに去年の同じ曜日の集合時間や内容が出ます。"]));
     return wrap;
   }
-  var ly=lastYear(date);
+  S._lyPick=S._lyPick||{};
+  var ly=lastYear(date, S._lyPick[date]);
   wrap.appendChild(el("div",{style:"display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;"},[
     el("div",{style:"font-size:12px;color:#9ca3af;"},["去年の記録（"+(ly.wk?"第"+ly.wk+"週・":"")+WD[ly.dow]+"曜）"]),
     el("button",{style:"background:none;border:none;color:#0f766e;font-size:12px;font-weight:700;cursor:pointer;padding:0;",onclick:function(){ openGuide(x.dept, date); }},["📖 この科のガイド"])
   ]));
+  var hk=Object.keys(ly.hosps).sort(function(a,b){ return a==="学内"?-1:b==="学内"?1:ly.hosps[b]-ly.hosps[a]; });
+  if(hk.length>1){
+    var chips=el("div",{style:"display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;"});
+    var cur=ly.chosen || (ly.scope && ly.scope!=="すべて" ? ly.scope : "すべて");
+    hk.concat(["すべて"]).forEach(function(h){
+      var on=h===cur;
+      chips.appendChild(el("button",{style:"border-radius:14px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid "+(on?"#0f766e":"#d8dcec")+";background:"+(on?"#0f766e":"#fff")+";color:"+(on?"#fff":"#374151")+";",
+        onclick:function(){ S._lyPick[date]=h; openDayDetail(date); }},[h+(h==="すべて"?"":"（"+ly.hosps[h]+"）")]));
+    });
+    wrap.appendChild(chips);
+  }
   if(!ly.list.length){ wrap.appendChild(el("div",{style:"font-size:13px;color:#9ca3af;padding:6px 0;"},["この曜日の記録はありません。ガイドを見てください。"])); return wrap; }
   var sum=lySummary(ly);
   wrap.appendChild(el("div",{style:"background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:8px 12px;margin-bottom:8px;"},[
     sum?el("div",{style:"font-size:15px;font-weight:700;color:#134e4a;"},[sum]):null,
     el("div",{style:"font-size:11px;color:#6b7280;margin-top:2px;"},[
-      ly.site && !ly.scope ? ly.site+"の記録がないため、学内・ほかの病院の記録です（"+ly.list.length+"件）" :
+      ly.site && !ly.scope && !ly.chosen ? ly.site+"の記録が去年はないため、学内・ほかの病院の記録です（"+ly.list.length+"件）" :
       (ly.scope ? ly.scope+"の記録 "+ly.list.length+"件" : "記録 "+ly.list.length+"件")+"・年によって変わります"])
   ]));
   var box=el("div",{style:"display:flex;flex-direction:column;gap:6px;"});
@@ -856,10 +911,38 @@ function openRuleEdit(rule, date){
         onclick:function(){ if(on) v.dows=v.dows.filter(function(k){return k!==n;}); else v.dows.push(n); build(); }},[WD[n]]));
     });
     body.push(field("曜日", dw));
-    body.push(el("div",{style:"display:flex;gap:10px;"},[
-      el("div",{style:"flex:2;min-width:0;"},[field("実習先", el("input",{value:v.site,style:ST.input,maxlength:"60",placeholder:"例: 東部医療センター",oninput:function(e){ v.site=e.target.value; }}))]),
-      el("div",{style:"flex:1;min-width:0;"},[field("略称（4字）", el("input",{value:v.tag,style:ST.input,maxlength:"4",placeholder:"東部",oninput:function(e){ v.tag=e.target.value; }}))])
-    ]));
+    // 実習先は一覧から選ぶ（名前のゆれを防ぐ）。一覧にない病院だけ「その他」で手入力
+    var dk=v.dept||(x&&x.dept)||"";
+    var cnt={}; if(INFO) INFO.entries.forEach(function(e){ if(!dk||e.k===dk){ var c=hospCanon(e.h); if(c) cnt[c]=(cnt[c]||0)+1; } });
+    var known=HOSP_LIST.slice();
+    var curCanon=v.site.trim()?hospCanon(v.site.trim()):"";
+    var inList = !v.site.trim() || known.indexOf(v.site.trim())>=0;
+    if(v._other===undefined) v._other = !inList && known.indexOf(curCanon)<0;
+    if(!v._other && curCanon && known.indexOf(curCanon)>=0) v.site=curCanon;
+    var selVal = v._other ? "__other" : (!v.site.trim() ? "" : (known.indexOf(v.site.trim())>=0 ? v.site.trim() : curCanon));
+    var siteSel=el("select",{style:ST.input,onchange:function(e){
+      var val=e.target.value;
+      if(val==="__other"){ v._other=true; if(known.indexOf(v.site)>=0){ v.site=""; v.tag=""; } }
+      else { v._other=false; v.site=val; v.tag=val?(HOSP_TAG[val]||val.slice(0,2)):""; }
+      build();
+    }});
+    function opt(val,label){ var o=el("option",{value:val},[label]); if(val===selVal) o.selected=true; siteSel.appendChild(o); }
+    opt("","変更しない・未定");
+    known.forEach(function(h){ opt(h, h+(INFO&&cnt[h]?"（去年 "+cnt[h]+"件）":"")); });
+    opt("__other","その他（自分で入力）");
+    body.push(field("実習先", siteSel));
+    if(v._other){
+      body.push(el("div",{style:"display:flex;gap:10px;"},[
+        el("div",{style:"flex:2;min-width:0;"},[field("病院名", el("input",{value:v.site,style:ST.input,maxlength:"60",placeholder:"例: 名鉄病院",oninput:function(e){ v.site=e.target.value; }}))]),
+        el("div",{style:"flex:1;min-width:0;"},[field("略称（4字）", el("input",{value:v.tag,style:ST.input,maxlength:"4",placeholder:"名鉄",oninput:function(e){ v.tag=e.target.value; }}))])
+      ]));
+      body.push(el("div",{style:"font-size:12px;color:#6b7280;margin:-6px 0 12px;"},["一覧にない病院は、去年の記録とは照らし合わせません（学内の記録を表示します）。"]));
+    } else if(v.site){
+      body.push(el("div",{style:"display:flex;gap:10px;align-items:flex-end;"},[
+        el("div",{style:"flex:1;min-width:0;"},[field("カレンダーに出す略称（4字）", el("input",{value:v.tag,style:ST.input,maxlength:"4",oninput:function(e){ v.tag=e.target.value; }}))])
+      ]));
+      if(INFO) body.push(el("div",{style:"font-size:12px;margin:-6px 0 12px;color:"+(cnt[v.site]?"#059669":"#d97706")+";"},[cnt[v.site]?"✓ この科の去年の記録 "+cnt[v.site]+"件":"この科では、この病院の去年の記録はありません（学内などの記録を表示します）"]));
+    }
     function sel(opts, cur, onch){ var s=el("select",{style:ST.input,onchange:function(e){ onch(e.target.value); }}); opts.forEach(function(o){ var op=el("option",{value:o[0]},[o[1]]); if(o[0]===cur) op.selected=true; s.appendChild(op); }); return s; }
     body.push(el("div",{style:"display:flex;gap:10px;"},[
       el("div",{style:"flex:1;min-width:0;"},[field("宿泊", sel([["","変更しない"],["yes","あり"],["no","なし"]], v.stay, function(val){ v.stay=val; }))]),
