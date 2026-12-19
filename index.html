@@ -233,16 +233,37 @@ function cleanInfo(o){
     return { d:e.d, k:e.k, sub:s_(e.sub,40), h:s_(e.h,40)||"不明", wk:(e.wk===1||e.wk===2)?e.wk:0, dow:(e.dow>=0&&e.dow<=6)?e.dow:pd(e.d).getDay(),
       meet:s_(e.meet,5), amS:s_(e.amS,5), am:s_(e.am,3000), amE:s_(e.amE,5), pmS:s_(e.pmS,5), pm:s_(e.pm,3000), pmE:s_(e.pmE,5), c:s_(e.c,3000), r:s_(e.r,4000) };
   });
-  return { app:o.app, createdAt:s_(o.createdAt,20), source:s_(o.source,200), guides:g, entries:en };
+  return { app:o.app, createdAt:s_(o.createdAt,20), source:s_(o.source,200), guides:g, entries:en, syl:cleanSyl(o.syl) };
+}
+// 2027年度シラバス（公式の予定表・学外病院の集合・授業概要・PDFリンク）
+function cleanSyl(y){
+  if(!y || typeof y!=="object") return null;
+  function strs(a,n,m){ return Array.isArray(a)? a.filter(function(x){return typeof x==="string";}).slice(0,n).map(function(x){return x.slice(0,m);}) : []; }
+  function url(u){ u=String(u||""); return /^https:\/\/(drive|docs)\.google\.com\//.test(u)?u.slice(0,300):""; }
+  var out={ year:s_(y.year,8), source:s_(y.source,120), createdAt:s_(y.createdAt,20), days:{}, hosp:{}, ov:{}, pdf:{}, common:strs(y.common,20,400), links:[] };
+  DEPT_KEYS.forEach(function(k){
+    var d=y.days&&y.days[k];
+    if(d && typeof d==="object"){
+      var o={ note:s_(d._note,600), variants:strs(d._variants,3,30) };
+      [1,2].forEach(function(w){ [1,2,3,4,5].forEach(function(x){ var v=d[w+"-"+x]; if(!Array.isArray(v)) return;
+        o[w+"-"+x]= o.variants.length ? v.slice(0,3).map(function(a){ return strs(a,12,300); }) : strs(v,12,300); }); });
+      out.days[k]=o;
+    }
+    if(y.hosp && Array.isArray(y.hosp[k])) out.hosp[k]=y.hosp[k].slice(0,20).map(function(h){ return { h:s_(h&&h.h,40), name:s_(h&&h.name,80), sub:s_(h&&h.sub,30), first:s_(h&&h.first,800) }; }).filter(function(h){return h.h&&h.first;});
+    if(y.ov && Array.isArray(y.ov[k])) out.ov[k]=y.ov[k].slice(0,8).map(function(o){ var r={title:s_(o&&o.title,40)}; ["授業計画","準備学習","成績評価方法","履修上の注意","要望","連絡先","備考"].forEach(function(f){ if(o&&o[f]) r[f]=s_(o[f],1000); }); return r; });
+    if(y.pdf && Array.isArray(y.pdf[k])) out.pdf[k]=y.pdf[k].slice(0,10).map(function(l){ return {t:s_(l&&l.t,60), u:url(l&&l.u)}; }).filter(function(l){return l.u;});
+  });
+  if(Array.isArray(y.links)) out.links=y.links.slice(0,5).map(function(l){ return {t:s_(l&&l.t,60), u:url(l&&l.u)}; }).filter(function(l){return l.u;});
+  return out;
 }
 function loadInfo(){ try{ var s=localStorage.getItem(INFO_KEY); if(s) INFO=cleanInfo(JSON.parse(s)); }catch(e){ INFO=null; } }
 function importInfo(file){
   var reader=new FileReader();
   reader.onload=function(ev){
     var o=null; try{ o=cleanInfo(JSON.parse(ev.target.result)); }catch(e){ o=null; }
-    if(!o){ toast("このファイルは去年の記録ではないようです"); return; }
+    if(!o){ toast("このファイルは記録ファイルではないようです"); return; }
     try{ localStorage.setItem(INFO_KEY, JSON.stringify(o)); }catch(e){ toast("保存できませんでした（容量不足かプライベートブラウズ）"); return; }
-    INFO=o; S._needsBgRefresh=true; closeModal(); toast("去年の記録を読み込みました（"+o.entries.length+"件）");
+    INFO=o; S._needsBgRefresh=true; closeModal(); toast("読み込みました（去年の記録 "+o.entries.length+"件"+(o.syl?"・"+(o.syl.year||"")+"年度シラバス":"")+"）");
   };
   reader.readAsText(file);
 }
@@ -283,6 +304,7 @@ function hospNorm(s){ s=String(s||""); try{ s=s.normalize("NFKC"); }catch(e){} r
 function hospCanon(s){
   var n=hospNorm(s); if(!n) return "";
   if(/附属病院/.test(n)) return "附属病院実習";   // 名市大の「附属病院実習」は学外（みらい光生など）の意味
+  n=n.replace(/^名古屋市立大学(医学部)?(附属|付属)/,"");   // 「名古屋市立大学医学部附属東部医療センター」→「東部医療センター」
   for(var i=0;i<HOSP_CANON.length;i++){ var al=HOSP_CANON[i][1]; for(var j=0;j<al.length;j++){ if(n.indexOf(hospNorm(al[j]))>=0) return HOSP_CANON[i][0]; } }
   return n.replace(/医療センター|総合病院|市民病院|厚生病院|記念病院|病院$/g,"");
 }
@@ -336,12 +358,61 @@ function entryBox(e){
   if(e.r) rows.push(el("div",{style:"font-size:13px;color:#374151;background:#f3f4f6;border-radius:6px;padding:4px 8px;white-space:pre-wrap;overflow-wrap:anywhere;"},["総評："+e.r]));
   return el("div",{style:"border:1px solid #e2e5ee;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:#fff;"},rows);
 }
+function sylLines(k, wk, dow){
+  var d=INFO&&INFO.syl&&INFO.syl.days[k]; if(!d) return null;
+  if(d.variants.length){ var v=d["1-"+dow]||d["2-"+dow]; return v? {variants:d.variants, list:v} : null; }
+  var v1=d[(wk||1)+"-"+dow]; return v1? {list:v1} : null;
+}
+function sylHosp(k, site, tag){
+  var hs=INFO&&INFO.syl&&INFO.syl.hosp[k]; if(!hs||!(site||tag)) return [];
+  return hs.filter(function(h){ return hospMatch(h.h, site, tag); });
+}
+function lineEl(t){
+  var m=String(t).split("＠"), main=m[0], at=m.slice(1).join("＠");
+  var tm=/^([0-9０-９]{1,2}[:：][0-9０-９]{2}(〜|～|-)?([0-9]{1,2}:[0-9]{2})?)\s*/.exec(main);
+  var kids=[];
+  if(tm){ kids.push(el("b",{style:"color:#0f766e;margin-right:4px;"},[tm[1]])); main=main.slice(tm[0].length); }
+  kids.push(main);
+  if(at) kids.push(el("span",{style:"color:#6b7280;"},["＠"+at]));
+  return el("li",{style:"overflow-wrap:anywhere;"},kids);
+}
+function linesEl(list){ return el("ul",{style:"margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.55;color:#1f2937;"}, list.map(lineEl)); }
+function hospBox(h, k){
+  return el("div",{style:"background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;margin-top:8px;"},[
+    el("div",{style:"font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:2px;"},["🏥 "+(hospCanon(h.h)||h.h)+(h.sub?"（"+h.sub+"）":"")+"・初日の集合"]),
+    el("div",{style:"font-size:13px;color:#1f2937;line-height:1.6;overflow-wrap:anywhere;"},[h.first]),
+    el("div",{style:"font-size:11px;color:#6b7280;margin-top:2px;"},["シラバスの学外病院情報より"])
+  ]);
+}
+function officialCard(date){
+  var x=DAY[date];
+  if(!INFO || !INFO.syl || !x || !x.work || !x.dept) return null;
+  var wk=weekOf(date), dow=pd(date).getDay(), r=sylLines(x.dept, wk, dow), d=INFO.syl.days[x.dept]||{};
+  var site=x.site && (x.site.name||x.site.tag), tag=x.site && x.site.tag;
+  var hs=sylHosp(x.dept, site, tag), ext=site && hospCanon(site)!=="学内";
+  var wrap=el("div",{style:"margin-top:16px;"});
+  wrap.appendChild(el("div",{style:"display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;"},[
+    el("div",{style:"font-size:12px;color:#9ca3af;"},[(INFO.syl.year||"")+"年度の予定表（シラバス）"+(wk&&!(r&&r.variants)?"・第"+wk+"週":"")+"・"+WD[dow]+"曜"]),
+    el("button",{style:"background:none;border:none;color:#0f766e;font-size:12px;font-weight:700;cursor:pointer;padding:0;",onclick:function(){ openGuide(x.dept, date); }},["📄 シラバス"])
+  ]));
+  var card=el("div",{style:"border:1px solid #c7d2fe;background:#fff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;"});
+  if(ext) card.appendChild(el("div",{style:"font-size:11px;color:#92400e;background:#fffbeb;border-radius:6px;padding:3px 8px;"},["実習先が "+site+" の日です。下は大学（学内）の予定表なので、参考として見てください。"]));
+  if(!r) card.appendChild(el("div",{style:"font-size:13px;color:#9ca3af;"},["この曜日の予定はシラバスに書かれていません。"]));
+  else if(r.variants){
+    r.variants.forEach(function(v,i){ if(!r.list[i]) return; card.appendChild(el("div",{style:"font-size:12px;font-weight:700;color:#4338ca;"},[v])); card.appendChild(linesEl(r.list[i])); });
+  } else card.appendChild(linesEl(r.list));
+  wrap.appendChild(card);
+  hs.forEach(function(h){ wrap.appendChild(hospBox(h, x.dept)); });
+  if(ext && !hs.length) wrap.appendChild(el("div",{style:"font-size:11px;color:#9ca3af;margin-top:6px;"},["この病院の集合場所はシラバスの学外病院情報にありませんでした。"]));
+  if(d.note) wrap.appendChild(el("details",{style:"margin-top:6px;"},[el("summary",{style:"font-size:12px;color:#0f766e;font-weight:700;cursor:pointer;"},["この科の注意書き"]), el("div",{style:"font-size:12px;color:#374151;line-height:1.6;margin-top:4px;"},[d.note])]));
+  return wrap;
+}
 function lastYearCard(date){
   var x=DAY[date];
   if(!x || !x.work || !x.dept) return null;
   var wrap=el("div",{style:"margin-top:16px;"});
   if(!INFO){
-    wrap.appendChild(el("div",{style:"font-size:12px;color:#9ca3af;line-height:1.6;"},["⚙ の「去年の記録を読み込む」から記録ファイルを入れると、ここに去年の同じ曜日の集合時間や内容が出ます。"]));
+    wrap.appendChild(el("div",{style:"font-size:12px;color:#9ca3af;line-height:1.6;"},["⚙ の「記録ファイルを読み込む」からファイルを入れると、ここにシラバスの予定表と去年の同じ曜日の記録が出ます。"]));
     return wrap;
   }
   S._lyPick=S._lyPick||{};
@@ -382,16 +453,79 @@ function lastYearCard(date){
 }
 function lyLine(date){
   if(!INFO) return null;
-  var ly=lastYear(date); if(!ly||!ly.list.length) return null;
-  var s=lySummary(ly, true); if(!s) return null;
-  return el("div",{style:"font-size:11px;color:#6b7280;padding-left:2px;"},["去年 "+s]);
+  var out=[], x=DAY[date];
+  if(INFO.syl && x && x.work && x.dept){
+    var site=x.site && (x.site.name||x.site.tag), cs=site && hospCanon(site), first=null, lbl="予定表 ";
+    if(cs && cs!=="学内"){
+      // 学外の日：その病院に行く最初の日だけ、シラバスの「初日の集合」を出す
+      var prev=null; for(var i=1;i<=10;i++){ var q=DAY[addDays(date,-i)]; if(q && q.work){ prev=q; break; } }
+      var isFirst=!prev || prev.dept!==x.dept || hospCanon(prev.site&&(prev.site.name||prev.site.tag))!==cs;
+      var hs=isFirst? sylHosp(x.dept, site, x.site.tag) : [];
+      if(hs.length){ first=hs[0].first.replace(/^(集合場所・集合時間|集合場所・時間|初日の集合場所|初日の集合|集合場所)\s*[:：]\s*/,"").replace(/^(初日の集合は|初日は|実習初日は)、?\s*/,""); lbl="初日の集合 "; }
+    } else {
+      var r=sylLines(x.dept, weekOf(date), pd(date).getDay());
+      first=r && (r.variants ? null : r.list[0]);
+    }
+    if(first) out.push(el("div",{style:"font-size:11px;color:#4338ca;padding-left:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"},[lbl+first]));
+  }
+  var ly=lastYear(date), s=ly&&ly.list.length&&lySummary(ly, true);
+  if(s) out.push(el("div",{style:"font-size:11px;color:#6b7280;padding-left:2px;"},["去年 "+s]));
+  return out.length? el("div",{style:"display:flex;flex-direction:column;gap:1px;min-width:0;"},out) : null;
 }
 
 // ── 科ごとのガイド ──
+function linkBtn(l){ return el("a",{href:l.u,target:"_blank",rel:"noopener",style:"display:block;font-size:13px;color:#1d4ed8;text-decoration:none;padding:6px 10px;border:1px solid #dbeafe;border-radius:8px;background:#f8fbff;"},["📄 "+l.t]); }
+function sylGuide(k, body){
+  var y=INFO.syl, d=y.days[k], w;
+  body.push(el("div",{style:"font-size:15px;font-weight:700;color:#134e4a;margin:-4px 0 4px;"},[(y.year||"")+"年度シラバス"]));
+  if(d && d.note) body.push(el("div",{style:"font-size:13px;color:#374151;line-height:1.6;background:#f5f6fa;border-radius:8px;padding:8px 10px;margin-bottom:10px;"},[d.note]));
+  if(d){
+    var wks=d.variants.length?[1]:[1,2];
+    var dt=el("details",{style:"margin-bottom:10px;"},[el("summary",{style:"font-size:14px;font-weight:700;color:#0f766e;cursor:pointer;padding:6px 0;"},["予定表（G2の"+(d.variants.length?"週":"第1週・第2週")+"）"])]);
+    var inner=el("div",{style:"display:flex;flex-direction:column;gap:8px;margin-top:4px;"});
+    wks.forEach(function(w){ [1,2,3,4,5].forEach(function(x){
+      var r=sylLines(k, w, x); if(!r) return;
+      var box=el("div",{style:"border:1px solid #e2e5ee;border-radius:10px;padding:6px 10px;"},[el("div",{style:"font-size:12px;font-weight:700;color:#6b7280;margin-bottom:2px;"},[(d.variants.length?"":"第"+w+"週 ")+WD[x]+"曜"])]);
+      if(r.variants) r.variants.forEach(function(v,i){ if(r.list[i]){ box.appendChild(el("div",{style:"font-size:12px;font-weight:700;color:#4338ca;margin-top:2px;"},[v])); box.appendChild(linesEl(r.list[i])); } });
+      else box.appendChild(linesEl(r.list));
+      inner.appendChild(box);
+    }); });
+    dt.appendChild(inner); body.push(dt);
+  }
+  var hs=y.hosp[k]||[];
+  if(hs.length){
+    var dh=el("details",{style:"margin-bottom:10px;"},[el("summary",{style:"font-size:14px;font-weight:700;color:#0f766e;cursor:pointer;padding:6px 0;"},["学外病院の初日の集合（"+hs.length+"）"])]);
+    var ih=el("div",{style:"display:flex;flex-direction:column;gap:6px;margin-top:4px;"});
+    hs.forEach(function(h){ ih.appendChild(el("div",{style:"border:1px solid #e2e5ee;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere;"},[
+      el("div",{style:"font-weight:700;color:#1d4ed8;"},[(hospCanon(h.h)||h.h)+(h.sub?"（"+h.sub+"）":"")]), h.first ])); });
+    dh.appendChild(ih); body.push(dh);
+  }
+  (y.ov[k]||[]).forEach(function(o){
+    var keys=["準備学習","履修上の注意","要望","成績評価方法","授業計画","備考","連絡先"].filter(function(f){return o[f];});
+    if(!keys.length) return;
+    var dv=el("details",{style:"margin-bottom:10px;"},[el("summary",{style:"font-size:14px;font-weight:700;color:#0f766e;cursor:pointer;padding:6px 0;"},["授業概要："+o.title])]);
+    var iv=el("div",{style:"display:flex;flex-direction:column;gap:8px;margin-top:4px;"});
+    keys.forEach(function(f){ iv.appendChild(el("div",{style:"font-size:13px;line-height:1.6;color:#1f2937;white-space:pre-wrap;overflow-wrap:anywhere;"},[el("b",{style:"color:#0f766e;display:block;"},[f]), o[f]])); });
+    dv.appendChild(iv); body.push(dv);
+  });
+  if(y.common.length){
+    var dc=el("details",{style:"margin-bottom:10px;"},[el("summary",{style:"font-size:14px;font-weight:700;color:#0f766e;cursor:pointer;padding:6px 0;"},["全科共通のきまり（臨床実習の手引き）"])]);
+    dc.appendChild(el("ul",{style:"margin:4px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.6;"}, y.common.map(function(t){return el("li",{},[t]);})));
+    body.push(dc);
+  }
+  var ls=(y.pdf[k]||[]).concat(y.links||[]);
+  if(ls.length){
+    body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin:4px 0 6px;"},["元のPDF（Googleドライブ）"]));
+    body.push(el("div",{style:"display:flex;flex-direction:column;gap:4px;margin-bottom:16px;"}, ls.map(linkBtn)));
+  }
+  body.push(el("div",{style:"border-top:1px solid #e2e5ee;margin:6px 0 12px;"}));
+}
 function openGuide(k, backDate){
   var body=[];
-  if(!INFO){ body.push(el("div",{style:"font-size:13px;color:#6b7280;"},["⚙ から去年の記録ファイルを読み込むと表示されます。"])); S.modal=modalShell(NAMES[k], body); render(); return; }
-  body.push(el("div",{style:"font-size:11px;color:#9ca3af;margin:-8px 0 12px;line-height:1.6;"},["去年（2026年）の先輩の記録から。担当の先生・時間・場所は年によって変わります。"]));
+  if(!INFO){ body.push(el("div",{style:"font-size:13px;color:#6b7280;"},["⚙ から記録ファイルを読み込むと表示されます。"])); S.modal=modalShell(NAMES[k], body); render(); return; }
+  if(INFO.syl) sylGuide(k, body);
+  body.push(el("div",{style:"font-size:15px;font-weight:700;color:#134e4a;margin:4px 0 4px;"},["去年の先輩の記録"]));
+  body.push(el("div",{style:"font-size:11px;color:#9ca3af;margin:0 0 12px;line-height:1.6;"},["去年（2026年）の記録から。担当の先生・時間・場所は年によって変わります。"]));
   var g=INFO.guides[k]||[];
   if(g.length) body.push(el("ul",{style:"margin:0 0 14px;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.6;color:#1f2937;"},
     g.map(function(t){ return el("li",{},[t]); })));
@@ -800,6 +934,7 @@ function openDayDetail(date){
     }
     body.push(el("button",{style:ST.ghostBtn+"width:100%;justify-content:center;margin-top:10px;",onclick:function(){ openRuleEdit(null, date); }},["＋ 実習先・診療科・休みを変更"]));
   }
+  body.push(officialCard(date));
   body.push(lastYearCard(date));
   body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin:18px 0 6px;"},["自分の予定"]));
   var evs=eventsOn(date);
@@ -972,12 +1107,12 @@ function openRuleEdit(rule, date){
 // ── 設定（バックアップ） ──
 function openSettings(){
   var body=[];
-  body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin:4px 0 8px;"},["去年の記録"]));
-  if(INFO) body.push(el("div",{style:"font-size:12px;color:#059669;font-weight:600;margin-bottom:8px;"},["読み込み済み："+INFO.entries.length+"件（"+(INFO.createdAt||"")+" 作成）"]));
-  var il=el("label",{style:ST.ghostBtn+"cursor:pointer;width:100%;display:flex;justify-content:center;box-sizing:border-box;margin-bottom:8px;"},[INFO?"📖 去年の記録を読み込み直す":"📖 去年の記録を読み込む"]);
+  body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin:4px 0 8px;"},["去年の記録・シラバス"]));
+  if(INFO) body.push(el("div",{style:"font-size:12px;color:#059669;font-weight:600;margin-bottom:8px;"},["読み込み済み：去年の記録 "+INFO.entries.length+"件"+(INFO.syl?"・"+(INFO.syl.year||"")+"年度シラバス":"（シラバスなし）")+"（"+(INFO.createdAt||"")+" 作成）"]));
+  var il=el("label",{style:ST.ghostBtn+"cursor:pointer;width:100%;display:flex;justify-content:center;box-sizing:border-box;margin-bottom:8px;"},[INFO?"📖 記録ファイルを読み込み直す":"📖 記録ファイルを読み込む"]);
   il.appendChild(el("input",{type:"file",accept:"application/json,.json",style:"display:none;",onchange:function(e){ if(e.target.files[0]){ importInfo(e.target.files[0]); e.target.value=""; } }}));
   body.push(il);
-  if(INFO) body.push(deleteButton("去年の記録をこの端末から消す", function(){ removeInfo(); closeModal(); toast("去年の記録を消しました"); }));
+  if(INFO) body.push(deleteButton("記録ファイルをこの端末から消す", function(){ removeInfo(); closeModal(); toast("記録ファイルを消しました"); }));
   body.push(el("div",{style:"font-size:11px;color:#9ca3af;margin:4px 0 16px;line-height:1.6;"},["記録ファイルはこの端末の中にだけ保存され、アプリの公開ページやバックアップには入りません。"]));
   body.push(el("div",{style:"font-size:12px;color:#9ca3af;margin-bottom:8px;border-top:1px solid #e2e5ee;padding-top:12px;"},["自分のデータ（予定・実習の変更）"]));
   if(S.data.lastBackup){
